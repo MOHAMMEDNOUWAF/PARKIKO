@@ -17,10 +17,10 @@ class AssistantManagerBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF1FCF5).withAlpha(245),
+        color: const Color(0xFFF4F8F5).withAlpha(245),
         border: Border(
           top: BorderSide(
-            color: const Color(0xFFBEC9C2).withAlpha(80),
+            color: const Color(0xFFBDCAC3).withAlpha(80),
             width: 1,
           ),
         ),
@@ -37,10 +37,10 @@ class AssistantManagerBottomNav extends StatelessWidget {
         top: false,
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFEBF6EF),
+            color: const Color(0xFFF0F4F1),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: const Color(0xFFBEC9C2).withAlpha(80),
+              color: const Color(0xFFBDCAC3).withAlpha(80),
             ),
           ),
           padding: const EdgeInsets.all(4),
@@ -56,13 +56,13 @@ class AssistantManagerBottomNav extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
                       color: activeIndex == 0
-                          ? const Color(0xFF00513A)
+                          ? const Color(0xFF0D573B)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: activeIndex == 0
                           ? [
                               BoxShadow(
-                                color: const Color(0xFF00513A).withAlpha(40),
+                                color: const Color(0xFF0D573B).withAlpha(40),
                                 blurRadius: 4,
                                 offset: const Offset(0, 1),
                               ),
@@ -77,7 +77,7 @@ class AssistantManagerBottomNav extends StatelessWidget {
                           size: 16,
                           color: activeIndex == 0
                               ? Colors.white
-                              : const Color(0xFF6F7A73),
+                              : const Color(0xFF5D7066),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -89,7 +89,7 @@ class AssistantManagerBottomNav extends StatelessWidget {
                                 : FontWeight.w500,
                             color: activeIndex == 0
                                 ? Colors.white
-                                : const Color(0xFF3F4944),
+                                : const Color(0xFF083B28),
                           ),
                         ),
                       ],
@@ -108,13 +108,13 @@ class AssistantManagerBottomNav extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
                       color: activeIndex == 1
-                          ? const Color(0xFF00513A)
+                          ? const Color(0xFF0D573B)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: activeIndex == 1
                           ? [
                               BoxShadow(
-                                color: const Color(0xFF00513A).withAlpha(40),
+                                color: const Color(0xFF0D573B).withAlpha(40),
                                 blurRadius: 4,
                                 offset: const Offset(0, 1),
                               ),
@@ -129,7 +129,7 @@ class AssistantManagerBottomNav extends StatelessWidget {
                           size: 16,
                           color: activeIndex == 1
                               ? Colors.white
-                              : const Color(0xFF6F7A73),
+                              : const Color(0xFF5D7066),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -141,7 +141,7 @@ class AssistantManagerBottomNav extends StatelessWidget {
                                 : FontWeight.w500,
                             color: activeIndex == 1
                                 ? Colors.white
-                                : const Color(0xFF3F4944),
+                                : const Color(0xFF083B28),
                           ),
                         ),
                         if (newHistoryBadgeCount > 0) ...[
@@ -154,7 +154,7 @@ class AssistantManagerBottomNav extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: activeIndex == 1
                                   ? Colors.white
-                                  : const Color(0xFF00513A),
+                                  : const Color(0xFF0D573B),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
@@ -163,7 +163,7 @@ class AssistantManagerBottomNav extends StatelessWidget {
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w800,
                                 color: activeIndex == 1
-                                    ? const Color(0xFF00513A)
+                                    ? const Color(0xFF0D573B)
                                     : Colors.white,
                               ),
                             ),

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
-/// Google Stitch Light Theme for Parkiko
-/// 1:1 Color scheme and rounded geometry from Stitch parkiko1
+/// Core Parkiko Light Theme powered by the Emerald & Forest Logo Color Schema.
 class AppTheme {
   AppTheme._();
 
@@ -33,21 +32,35 @@ class AppTheme {
         onErrorContainer: AppColors.onErrorContainer,
         surface: AppColors.surface,
         onSurface: AppColors.onSurface,
+        surfaceDim: AppColors.surfaceDim,
+        surfaceBright: AppColors.surfaceBright,
+        surfaceContainerLowest: AppColors.surfaceContainerLowest,
+        surfaceContainerLow: AppColors.surfaceContainerLow,
+        surfaceContainer: AppColors.surfaceContainer,
+        surfaceContainerHigh: AppColors.surfaceContainerHigh,
+        surfaceContainerHighest: AppColors.surfaceContainerHighest,
         onSurfaceVariant: AppColors.onSurfaceVariant,
         outline: AppColors.outline,
         outlineVariant: AppColors.outlineVariant,
+        shadow: AppColors.bladeShadow,
+        inverseSurface: AppColors.inverseSurface,
+        onInverseSurface: AppColors.inverseOnSurface,
+        inversePrimary: AppColors.inversePrimary,
       ),
-      // 16px Rounded card theme with subtle shadow
+      // 16px Rounded card theme with subtle ivory-emerald border
       cardTheme: CardThemeData(
         color: AppColors.surfaceContainerLowest,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: Color(0x40BEC9C2), width: 1),
+          side: BorderSide(
+            color: AppColors.outlineVariant.withValues(alpha: 0.35),
+            width: 1,
+          ),
         ),
       ),
-      // App bar theme (clean mint header)
+      // App bar theme
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.onSurface,
@@ -60,7 +73,7 @@ class AppTheme {
         ),
         iconTheme: const IconThemeData(color: AppColors.primary),
       ),
-      // Elevated button theme (12px radius, mint primary)
+      // Elevated button theme (12px radius, Emerald Deep primary)
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
@@ -88,18 +101,24 @@ class AppTheme {
           textStyle: AppTypography.labelLarge,
         ),
       ),
-      // Input decoration theme (12px rounded, white background)
+      // Input decoration theme (12px rounded, ivory white background)
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceContainerLowest,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0x66BEC9C2), width: 1),
+          borderSide: BorderSide(
+            color: AppColors.outlineVariant.withValues(alpha: 0.5),
+            width: 1,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0x66BEC9C2), width: 1),
+          borderSide: BorderSide(
+            color: AppColors.outlineVariant.withValues(alpha: 0.5),
+            width: 1,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -117,8 +136,8 @@ class AppTheme {
         ),
       ),
       // Divider theme
-      dividerTheme: const DividerThemeData(
-        color: Color(0x33BEC9C2),
+      dividerTheme: DividerThemeData(
+        color: AppColors.outlineVariant.withValues(alpha: 0.3),
         thickness: 1,
         space: 1,
       ),

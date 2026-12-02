@@ -1,11 +1,11 @@
 {
-    "name": "parkiko",
-    "short_name": "parkiko",
+    "name": "Parkiko",
+    "short_name": "Parkiko",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0D573B",
+    "theme_color": "#167A53",
+    "description": "Parkiko Valet Parking Management",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

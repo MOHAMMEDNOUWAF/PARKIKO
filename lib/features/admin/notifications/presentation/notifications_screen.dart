@@ -103,7 +103,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             'Assign Parking Bay',
                             style: AppTypography.titleMedium.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: const Color(0xFF142820),
+                              color: const Color(0xFF052418),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -121,35 +121,35 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       ),
                     ],
                   ),
-                  const Divider(color: Color(0xFFE1EDE5)),
+                  const Divider(color: Color(0xFFE6ECE8)),
                   const SizedBox(height: 12),
                   Text(
                     'Select Priority Dock / Bay',
                     style: AppTypography.labelMedium.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF142820),
+                      color: const Color(0xFF052418),
                     ),
                   ),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
-                      border: Border.all(color: const Color(0xFFE1EDE5)),
+                      border: Border.all(color: const Color(0xFFE6ECE8)),
                       borderRadius: BorderRadius.circular(12),
-                      color: const Color(0xFFF1FCF5),
+                      color: const Color(0xFFF4F8F5),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: selectedBay,
                         isExpanded: true,
-                        icon: const Icon(Icons.expand_more, color: Color(0xFF0F6B4F)),
+                        icon: const Icon(Icons.expand_more, color: Color(0xFF167A53)),
                         items: bays.map((b) {
                           return DropdownMenuItem(
                             value: b,
                             child: Text(
                               b,
                               style: AppTypography.bodySmall.copyWith(
-                                color: const Color(0xFF142820),
+                                color: const Color(0xFF052418),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -170,7 +170,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            side: const BorderSide(color: Color(0xFFE1EDE5)),
+                            side: const BorderSide(color: Color(0xFFE6ECE8)),
                             backgroundColor: const Color(0xFFF0F3F1),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -189,7 +189,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            backgroundColor: const Color(0xFF0F6B4F),
+                            backgroundColor: const Color(0xFF167A53),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           onPressed: () {
@@ -239,9 +239,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     ].where((m) => m).length;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF1FCF5),
+      backgroundColor: const Color(0xFFF4F8F5),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF1FCF5),
+        backgroundColor: const Color(0xFFF4F8F5),
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
@@ -254,7 +254,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF142820), size: 24),
+                    icon: const Icon(Icons.arrow_back, color: Color(0xFF052418), size: 24),
                     onPressed: () => Navigator.pop(context),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
@@ -271,7 +271,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       style: AppTypography.titleMedium.copyWith(
                         fontSize: 19,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF142820),
+                        color: const Color(0xFF052418),
                         letterSpacing: -0.5,
                       ),
                     ),
@@ -281,7 +281,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     duration: const Duration(milliseconds: 250),
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: _newCount > 0 ? const Color(0xFF0F6B4F) : const Color(0xFF9CA3AF),
+                      color: _newCount > 0 ? const Color(0xFF167A53) : const Color(0xFF9CA3AF),
                       borderRadius: BorderRadius.circular(9999),
                     ),
                     child: Text(
@@ -296,7 +296,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   const Spacer(),
                   TextButton.icon(
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF0F6B4F),
+                      foregroundColor: const Color(0xFF167A53),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     ),
                     icon: const Icon(Icons.done_all, size: 16),
@@ -424,12 +424,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                             child: Row(
                               children: [
-                                const Icon(Icons.tune, size: 16, color: Color(0xFF0F6B4F)),
+                                const Icon(Icons.tune, size: 16, color: Color(0xFF167A53)),
                                 const SizedBox(width: 4),
                                 Text(
                                   'Filter by Dock',
                                   style: AppTypography.labelSmall.copyWith(
-                                    color: const Color(0xFF0F6B4F),
+                                    color: const Color(0xFF167A53),
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -650,13 +650,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 color: const Color(0xFFB3ECD1),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(icon, size: 20, color: const Color(0xFF0F6B4F)),
+              child: Icon(icon, size: 20, color: const Color(0xFF167A53)),
             ),
             const SizedBox(height: 2),
             Text(
               label,
               style: const TextStyle(
-                color: Color(0xFF0F6B4F),
+                color: Color(0xFF167A53),
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
               ),
@@ -700,7 +700,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -714,13 +714,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 20, color: const Color(0xFF0F6B4F)),
+              Icon(icon, size: 20, color: const Color(0xFF167A53)),
               const SizedBox(width: 4),
               Text(
                 count,
                 style: AppTypography.titleMedium.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF142820),
+                  color: const Color(0xFF052418),
                   fontSize: 18,
                 ),
               ),
@@ -754,7 +754,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return TextButton(
       key: ValueKey('filter-$id'),
       style: TextButton.styleFrom(
-        backgroundColor: isActive ? const Color(0xFF0F6B4F) : Colors.white,
+        backgroundColor: isActive ? const Color(0xFF167A53) : Colors.white,
         foregroundColor: isActive ? Colors.white : const Color(0xFF374151),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         minimumSize: Size.zero,
@@ -762,7 +762,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(9999),
           side: BorderSide(
-            color: isActive ? const Color(0xFF0F6B4F) : const Color(0xFFE5E7EB),
+            color: isActive ? const Color(0xFF167A53) : const Color(0xFFE5E7EB),
           ),
         ),
       ),
@@ -806,7 +806,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -847,7 +847,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   width: 20,
                   height: 20,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F6B4F),
+                    color: const Color(0xFF167A53),
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),
@@ -875,7 +875,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       child: const Text(
                         'New Join',
                         style: TextStyle(
-                          color: Color(0xFF0F6B4F),
+                          color: Color(0xFF167A53),
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -893,7 +893,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             width: 8,
                             height: 8,
                             decoration: const BoxDecoration(
-                              color: Color(0xFF0F6B4F),
+                              color: Color(0xFF167A53),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -912,7 +912,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   'Rahul Sharma',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF142820),
+                    color: const Color(0xFF052418),
                     fontSize: 15,
                   ),
                 ),
@@ -939,7 +939,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   children: [
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0F6B4F),
+                        backgroundColor: const Color(0xFF167A53),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -979,7 +979,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -1022,7 +1022,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 const SizedBox(width: 5),
                                 const Text(
                                   'Work Started',
-                                  style: TextStyle(color: Color(0xFF0F6B4F), fontSize: 11, fontWeight: FontWeight.w700),
+                                  style: TextStyle(color: Color(0xFF167A53), fontSize: 11, fontWeight: FontWeight.w700),
                                 ),
                               ],
                             ),
@@ -1051,7 +1051,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             width: 8,
                             height: 8,
                             decoration: const BoxDecoration(
-                              color: Color(0xFF0F6B4F),
+                              color: Color(0xFF167A53),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -1065,7 +1065,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   'Shift Commenced • Suresh Kumar',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF142820),
+                    color: const Color(0xFF052418),
                     fontSize: 15,
                   ),
                 ),
@@ -1105,7 +1105,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       const SizedBox(width: 6),
                       const Text(
                         'Shift Active',
-                        style: TextStyle(color: Color(0xFF0F6B4F), fontSize: 11, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: Color(0xFF167A53), fontSize: 11, fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -1126,7 +1126,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -1193,7 +1193,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             width: 8,
                             height: 8,
                             decoration: const BoxDecoration(
-                              color: Color(0xFF0F6B4F),
+                              color: Color(0xFF167A53),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -1207,7 +1207,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   'Shift Ended • Vikram Singh',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF142820),
+                    color: const Color(0xFF052418),
                     fontSize: 15,
                   ),
                 ),
@@ -1249,8 +1249,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         onTap: () => _triggerToast('Vikram Singh duty report opened'),
                         child: const Row(
                           children: [
-                            Text('Report', style: TextStyle(color: Color(0xFF0F6B4F), fontSize: 11, fontWeight: FontWeight.bold)),
-                            Icon(Icons.arrow_forward, size: 12, color: Color(0xFF0F6B4F)),
+                            Text('Report', style: TextStyle(color: Color(0xFF167A53), fontSize: 11, fontWeight: FontWeight.bold)),
+                            Icon(Icons.arrow_forward, size: 12, color: Color(0xFF167A53)),
                           ],
                         ),
                       ),
@@ -1272,7 +1272,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -1312,7 +1312,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             ),
                             child: const Text(
                               'Peak Overtime',
-                              style: TextStyle(color: Color(0xFF0F6B4F), fontSize: 11, fontWeight: FontWeight.w700),
+                              style: TextStyle(color: Color(0xFF167A53), fontSize: 11, fontWeight: FontWeight.w700),
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -1335,7 +1335,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   'Overtime Started • Amit Verma',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF142820),
+                    color: const Color(0xFF052418),
                     fontSize: 15,
                   ),
                 ),
@@ -1359,7 +1359,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -1399,7 +1399,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   width: 20,
                   height: 20,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F6B4F),
+                    color: const Color(0xFF167A53),
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),
@@ -1427,7 +1427,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             ),
                             child: const Text(
                               'New Join',
-                              style: TextStyle(color: Color(0xFF0F6B4F), fontSize: 11, fontWeight: FontWeight.w700),
+                              style: TextStyle(color: Color(0xFF167A53), fontSize: 11, fontWeight: FontWeight.w700),
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -1450,7 +1450,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   'Driver Onboarding Approved • Karan Patel',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF142820),
+                    color: const Color(0xFF052418),
                     fontSize: 15,
                   ),
                 ),
@@ -1474,7 +1474,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1EDE5)),
+        border: Border.all(color: const Color(0xFFE6ECE8)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0817211D),
@@ -1537,7 +1537,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   'Night Shift Wrap-up • Pooja Nair',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF142820),
+                    color: const Color(0xFF052418),
                     fontSize: 15,
                   ),
                 ),

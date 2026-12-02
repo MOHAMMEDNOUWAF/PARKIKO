@@ -44,7 +44,7 @@ class WaitingForParkingCard extends StatelessWidget {
             // Left Accent Bar
             Container(
               width: 5,
-              color: isParked ? const Color(0xFF00513A) : const Color(0xFFF59E0B),
+              color: isParked ? const Color(0xFF0D573B) : const Color(0xFFF59E0B),
             ),
             // Card Content
             Expanded(
@@ -65,7 +65,7 @@ class WaitingForParkingCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -97,7 +97,7 @@ class WaitingForParkingCard extends StatelessWidget {
                                     : Icons.hourglass_top_rounded,
                                 size: 10,
                                 color: isParked
-                                    ? const Color(0xFF00513A)
+                                    ? const Color(0xFF0D573B)
                                     : const Color(0xFFB45309),
                               ),
                               const SizedBox(width: 4),
@@ -107,7 +107,7 @@ class WaitingForParkingCard extends StatelessWidget {
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.w800,
                                   color: isParked
-                                      ? const Color(0xFF00513A)
+                                      ? const Color(0xFF0D573B)
                                       : const Color(0xFF92400E),
                                 ),
                               ),
@@ -130,7 +130,7 @@ class WaitingForParkingCard extends StatelessWidget {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF141E1A),
+                            color: const Color(0xFF052418),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -152,7 +152,7 @@ class WaitingForParkingCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: const Color(0xFFD1FAE5),
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: const Color(0xFFAFEDD4)),
+                            border: Border.all(color: const Color(0xFFD2F2E3)),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -160,7 +160,7 @@ class WaitingForParkingCard extends StatelessWidget {
                               const Icon(
                                 Icons.vpn_key_rounded,
                                 size: 11,
-                                color: Color(0xFF00513A),
+                                color: Color(0xFF0D573B),
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -168,7 +168,7 @@ class WaitingForParkingCard extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF00513A),
+                                  color: Color(0xFF0D573B),
                                 ),
                               ),
                             ],
@@ -211,7 +211,7 @@ class WaitingForParkingCard extends StatelessWidget {
                     // Row 3: Customer & Intake Driver info
                     Row(
                       children: [
-                        const Icon(Icons.person_outline, size: 14, color: Color(0xFF6F7A73)),
+                        const Icon(Icons.person_outline, size: 14, color: Color(0xFF5D7066)),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
@@ -219,7 +219,7 @@ class WaitingForParkingCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF3F4944),
+                              color: Color(0xFF083B28),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -230,7 +230,7 @@ class WaitingForParkingCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(Icons.badge_outlined, size: 14, color: Color(0xFF6F7A73)),
+                        const Icon(Icons.badge_outlined, size: 14, color: Color(0xFF5D7066)),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
@@ -238,7 +238,7 @@ class WaitingForParkingCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF6F7A73),
+                              color: Color(0xFF5D7066),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -265,14 +265,14 @@ class WaitingForParkingCard extends StatelessWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: const [
-                                  Icon(Icons.check_circle, size: 14, color: Color(0xFF00513A)),
+                                  Icon(Icons.check_circle, size: 14, color: Color(0xFF0D573B)),
                                   SizedBox(width: 5),
                                   Text(
                                     'Parked by Driver',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF00513A),
+                                      color: Color(0xFF0D573B),
                                     ),
                                   ),
                                 ],
@@ -290,7 +290,7 @@ class WaitingForParkingCard extends StatelessWidget {
                                 ),
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF00513A),
+                                backgroundColor: const Color(0xFF0D573B),
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 padding: const EdgeInsets.symmetric(

@@ -22,16 +22,16 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   // Tailwind color tokens matching HTML specification exactly
-  static const Color kPrimary = Color(0xFF0F6B4F);
+  static const Color kPrimary = Color(0xFF167A53);
   static const Color kPrimaryDark = Color(0xFF0B523C);
-  static const Color kPrimaryFixed = Color(0xFFA1F3CF);
-  static const Color kSurface = Color(0xFFF1FCF5);
+  static const Color kPrimaryFixed = Color(0xFFB7EDD5);
+  static const Color kSurface = Color(0xFFF4F8F5);
   static const Color kSurfaceContainerLowest = Color(0xFFFFFFFF);
   static const Color kSurfaceContainerLow = Color(0xFFEAF5EE);
   static const Color kSurfaceContainer = Color(0xFFE2F0E7);
   static const Color kSurfaceContainerHigh = Color(0xFFD9EAE0);
   static const Color kOutlineVariant = Color(0xFFD0DED5);
-  static const Color kOutline = Color(0xFF6F7A73);
+  static const Color kOutline = Color(0xFF5D7066);
   static const Color kOnSurface = Color(0xFF122019);
   static const Color kOnSurfaceVariant = Color(0xFF495B52);
   static const Color kOnPrimary = Color(0xFFFFFFFF);

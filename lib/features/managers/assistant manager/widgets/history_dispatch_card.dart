@@ -20,8 +20,8 @@ class HistoryDispatchCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: hist.isJustDispatched
-              ? const Color(0xFF00513A).withAlpha(150)
-              : const Color(0xFFBEC9C2).withAlpha(120),
+              ? const Color(0xFF0D573B).withAlpha(150)
+              : const Color(0xFFBDCAC3).withAlpha(120),
           width: hist.isJustDispatched ? 1.5 : 1.0,
         ),
         boxShadow: [
@@ -50,7 +50,7 @@ class HistoryDispatchCard extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFAFEDD4),
+                      color: const Color(0xFFD2F2E3),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -59,7 +59,7 @@ class HistoryDispatchCard extends StatelessWidget {
                         const Icon(
                           Icons.done_all,
                           size: 11,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                         ),
                         const SizedBox(width: 3),
                         Text(
@@ -67,7 +67,7 @@ class HistoryDispatchCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                           ),
                         ),
                       ],
@@ -79,7 +79,7 @@ class HistoryDispatchCard extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFDAE5DE),
+                      color: const Color(0xFFD2DCD6),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -87,7 +87,7 @@ class HistoryDispatchCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF3F4944),
+                        color: Color(0xFF083B28),
                       ),
                     ),
                   ),
@@ -128,7 +128,7 @@ class HistoryDispatchCard extends StatelessWidget {
                   fontFamily: 'monospace',
                   fontSize: 10.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF00513A),
+                  color: Color(0xFF0D573B),
                 ),
               ),
             ],
@@ -145,13 +145,13 @@ class HistoryDispatchCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE5F1EA),
+                  color: const Color(0xFFE6ECE8),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
@@ -160,7 +160,7 @@ class HistoryDispatchCard extends StatelessWidget {
                     fontFamily: 'monospace',
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
               ),
@@ -175,7 +175,7 @@ class HistoryDispatchCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF6F7A73),
+              color: Color(0xFF5D7066),
             ),
           ),
 
@@ -186,7 +186,7 @@ class HistoryDispatchCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8),
             decoration: const BoxDecoration(
               border: Border(
-                top: BorderSide(color: Color(0xFFE5F1EA)),
+                top: BorderSide(color: Color(0xFFE6ECE8)),
               ),
             ),
             child: Row(
@@ -197,14 +197,14 @@ class HistoryDispatchCard extends StatelessWidget {
                     const Icon(
                       Icons.badge_outlined,
                       size: 14,
-                      color: Color(0xFF00513A),
+                      color: Color(0xFF0D573B),
                     ),
                     const SizedBox(width: 4),
                     const Text(
                       'Runner: ',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF6F7A73),
+                        color: Color(0xFF5D7066),
                       ),
                     ),
                     Text(
@@ -212,7 +212,7 @@ class HistoryDispatchCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],

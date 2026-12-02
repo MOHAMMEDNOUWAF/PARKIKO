@@ -28,7 +28,7 @@ class AssistantManagerAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFF1FCF5),
+      color: const Color(0xFFF4F8F5),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,7 +53,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                               letterSpacing: -0.2,
                             ),
                           ),
@@ -64,7 +64,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDAE5DE),
+                              color: const Color(0xFFD2DCD6),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Text(
@@ -72,7 +72,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF3F4944),
+                                color: Color(0xFF083B28),
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -85,7 +85,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                           const Icon(
                             Icons.location_on,
                             size: 13,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                           ),
                           const SizedBox(width: 3),
                           Text(
@@ -93,7 +93,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF3F4944),
+                              color: Color(0xFF083B28),
                             ),
                           ),
                         ],
@@ -111,10 +111,10 @@ class AssistantManagerAppBar extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEBF6EF),
+                      color: const Color(0xFFF0F4F1),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: const Color(0xFFBEC9C2).withAlpha(100),
+                        color: const Color(0xFFBDCAC3).withAlpha(100),
                       ),
                     ),
                     child: Row(
@@ -147,7 +147,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                           ),
                         ),
                       ],
@@ -210,7 +210,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                   pulseAnimation: pulseAnimation,
                   dotColor: waitingCount > 0
                       ? const Color(0xFFD97706)
-                      : const Color(0xFF00513A),
+                      : const Color(0xFF0D573B),
                   isDotPulsing: waitingCount > 0,
                   label: 'Waiting',
                   value: waitingCount > 0
@@ -220,7 +220,7 @@ class AssistantManagerAppBar extends StatelessWidget {
                           : '0 Intake'),
                   valueColor: waitingCount > 0
                       ? const Color(0xFF92400E)
-                      : const Color(0xFF00513A),
+                      : const Color(0xFF0D573B),
                 ),
               ),
               const SizedBox(width: 6),
@@ -242,11 +242,11 @@ class AssistantManagerAppBar extends StatelessWidget {
               Expanded(
                 child: _MetricTile(
                   pulseAnimation: pulseAnimation,
-                  dotColor: const Color(0xFF00513A),
+                  dotColor: const Color(0xFF0D573B),
                   isDotPulsing: false,
                   label: 'Parked',
                   value: '$parkedCount Ready',
-                  valueColor: const Color(0xFF141E1A),
+                  valueColor: const Color(0xFF052418),
                 ),
               ),
               const SizedBox(width: 6),
@@ -256,14 +256,14 @@ class AssistantManagerAppBar extends StatelessWidget {
                 child: _MetricTile(
                   pulseAnimation: pulseAnimation,
                   dotColor: onDutyRunnersCount > 0
-                      ? const Color(0xFF2D6955)
-                      : const Color(0xFF6F7A73),
+                      ? const Color(0xFF19875A)
+                      : const Color(0xFF5D7066),
                   isDotPulsing: false,
                   label: 'Runners',
                   value: '$onDutyRunnersCount On-Duty',
                   valueColor: onDutyRunnersCount > 0
-                      ? const Color(0xFF00513A)
-                      : const Color(0xFF6F7A73),
+                      ? const Color(0xFF0D573B)
+                      : const Color(0xFF5D7066),
                 ),
               ),
             ],
@@ -298,7 +298,7 @@ class _MetricTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(100)),
+        border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(100)),
       ),
       child: Row(
         children: [
@@ -343,7 +343,7 @@ class _MetricTile extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                     height: 1.0,
                   ),
                 ),

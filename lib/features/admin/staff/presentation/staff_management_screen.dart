@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/services/firebase_service.dart';
-import '../../../auth/services/user_id_resolver.dart';
 import '../../sites/services/site_manager.dart';
 import '../../sites/presentation/add_site_wizard_screen.dart';
 import '../models/staff_model.dart';
@@ -40,9 +39,9 @@ class _StaffMember {
 
 // ─── Colors ───────────────────────────────────────────────────────────────────
 
-const _kBrand = Color(0xFF0F6B4F);
+const _kBrand = Color(0xFF167A53);
 const _kBrandLight = Color(0xFFD6F2E4);
-const _kBrandBg = Color(0xFFEDF6F0);
+const _kBrandBg = Color(0xFFF0F4F1);
 const _kAmberBg = Color(0xFFFEF2DC);
 const _kAmberText = Color(0xFFA45D06);
 const _kSurface = Colors.white;
@@ -171,22 +170,17 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
     }
   }
 
-  Future<void> _saveStaffToFirestore(
+  StaffModel _toStaffModel(
     _StaffMember member, {
     String? email,
     String? licenseNo,
     DateTime? licenseExpiry,
-  }) async {
-    // 1. Always update StaffManager in-memory singleton
+  }) {
     final roleStr = member.role == _StaffRole.asstManager
         ? 'assistant manager'
         : (member.role == _StaffRole.manager ? 'manager' : 'driver');
 
-    final userRoleStr = member.role == _StaffRole.asstManager
-        ? 'ASSISTANT MANAGER'
-        : (member.role == _StaffRole.manager ? 'ADMIN' : 'VALET');
-
-    await StaffManager.instance.addStaff(StaffModel(
+    return StaffModel(
       id: member.id,
       name: member.name,
       phone: member.phone,
@@ -198,54 +192,7 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
       email: email,
       licenseNo: licenseNo,
       licenseExpiry: licenseExpiry,
-    ));
-
-    // 2. Persist to Firestore database
-    try {
-      if (!FirebaseService.isInitialized) return;
-      final firestore = FirebaseFirestore.instance;
-
-      // Primary staff document
-      await firestore.collection(FirebaseService.staffCollection).doc(member.id).set({
-        'id': member.id,
-        'userId': member.id,
-        'name': member.name,
-        'phone': member.phone,
-        'role': roleStr,
-        'assignedSite': member.assignedSite,
-        'locationId': member.assignedSite,
-        'metric': member.metric,
-        'isOnDuty': member.isOnDuty,
-        'email': email ?? '',
-        'licenseNo': licenseNo ?? '',
-        'licenseExpiry': licenseExpiry?.toIso8601String(),
-        'createdAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
-
-      // Synchronize to users collection (trusted UserProfile for Firebase Auth)
-      await firestore.collection('users').doc(member.id).set({
-        'uid': member.id,
-        'userId': member.id,
-        'name': member.name,
-        'phone': member.phone,
-        'role': userRoleStr,
-        'status': member.isOnDuty ? 'ACTIVE' : 'SUSPENDED',
-        'organizationId': member.assignedSite,
-        'locationIds': [member.assignedSite],
-        'updatedAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
-
-      // User ID mapping for tenant login
-      await firestore.collection('user_mappings').doc(member.id.toLowerCase().trim()).set({
-        'uid': member.id,
-        'email': '${member.id.toLowerCase().trim()}@${UserIdResolver.defaultTenantDomain}',
-        'role': userRoleStr,
-      }, SetOptions(merge: true));
-
-      debugPrint('[StaffManagement] Staff ${member.id} (${member.name}) profile synced to database.');
-    } catch (e) {
-      debugPrint('[StaffManagement] Offline mode: saved locally ($e)');
-    }
+    );
   }
 
   Future<void> _deleteStaff(_StaffMember member) async {
@@ -539,7 +486,9 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
             setState(() {
               _staff.add(newMember);
             });
-            _saveStaffToFirestore(newMember, email: email, licenseNo: licenseNo, licenseExpiry: licenseExpiry);
+            StaffManager.instance.addStaff(
+              _toStaffModel(newMember, email: email, licenseNo: licenseNo, licenseExpiry: licenseExpiry),
+            );
             _showFeedback('$name enrolled! Credentials sent via WhatsApp. (ID: ${newMember.id}, PIN: $assignedPassword)');
           },
         ),
@@ -562,7 +511,7 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
             member.isOnDuty = active;
           });
           _showFeedback('Saved changes for $name');
-          _saveStaffToFirestore(member);
+          StaffManager.instance.updateStaff(_toStaffModel(member));
         },
         onDeactivated: () {
           _deleteStaff(member);
@@ -695,10 +644,10 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
                                 width: 56,
                                 height: 56,
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFFEBF6EF),
+                                  color: Color(0xFFF0F4F1),
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Icon(Icons.people_outline, size: 28, color: Color(0xFF6F7A73)),
+                                child: const Icon(Icons.people_outline, size: 28, color: Color(0xFF5D7066)),
                               ),
                               const SizedBox(height: 14),
                               const Text(
@@ -713,12 +662,12 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
                               const Text(
                                 'Staff roster is currently empty (0 staff).\nTap "+ Add Staff" to onboard your team manually.',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: 12, color: Color(0xFF6F7A73)),
+                                style: TextStyle(fontSize: 12, color: Color(0xFF5D7066)),
                               ),
                               const SizedBox(height: 16),
                               ElevatedButton.icon(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF00513A),
+                                  backgroundColor: const Color(0xFF0D573B),
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -818,7 +767,7 @@ class _SiteSelectorCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: _kSurface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF0F6B4F).withAlpha(13)),
+        border: Border.all(color: const Color(0xFF167A53).withAlpha(13)),
         boxShadow: [
           BoxShadow(color: Colors.black.withAlpha(8), blurRadius: 6, offset: const Offset(0, 2)),
         ],
@@ -941,7 +890,7 @@ class _MetricCard extends StatelessWidget {
               const SizedBox(height: 4),
               const Text(
                 'On Duty',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF0F6B4F)),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF167A53)),
               ),
             ],
           ),
@@ -1099,7 +1048,7 @@ class _StaffCard extends StatelessWidget {
   Color get _roleBadgeText {
     switch (member.role) {
       case _StaffRole.manager:
-        return const Color(0xFF0F6B4F);
+        return const Color(0xFF167A53);
       case _StaffRole.asstManager:
         return const Color(0xFF0369A1);
       case _StaffRole.driver:

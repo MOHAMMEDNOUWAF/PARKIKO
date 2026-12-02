@@ -30,29 +30,29 @@ class ParkikoAssistantManagerApp extends StatelessWidget {
         fontFamily: 'Inter',
         colorScheme: const ColorScheme(
           brightness: Brightness.light,
-          primary: Color(0xFF00513A),
+          primary: Color(0xFF0D573B),
           onPrimary: Colors.white,
-          primaryContainer: Color(0xFF0F6B4F),
-          onPrimaryContainer: Color(0xFF97E8C5),
-          secondary: Color(0xFF2D6955),
+          primaryContainer: Color(0xFF167A53),
+          onPrimaryContainer: Color(0xFF2EB87B),
+          secondary: Color(0xFF19875A),
           onSecondary: Colors.white,
-          secondaryContainer: Color(0xFFAFEDD4),
-          onSecondaryContainer: Color(0xFF326D59),
-          surface: Color(0xFFF1FCF5),
-          onSurface: Color(0xFF141E1A),
+          secondaryContainer: Color(0xFFD2F2E3),
+          onSecondaryContainer: Color(0xFF083B28),
+          surface: Color(0xFFF4F8F5),
+          onSurface: Color(0xFF052418),
           surfaceContainerLowest: Colors.white,
-          surfaceContainerLow: Color(0xFFEBF6EF),
-          surfaceContainer: Color(0xFFE5F1EA),
-          surfaceContainerHigh: Color(0xFFDFEBE4),
-          surfaceContainerHighest: Color(0xFFDAE5DE),
+          surfaceContainerLow: Color(0xFFF0F4F1),
+          surfaceContainer: Color(0xFFE6ECE8),
+          surfaceContainerHigh: Color(0xFFDCE4DF),
+          surfaceContainerHighest: Color(0xFFD2DCD6),
           error: Color(0xFFBA1A1A),
           onError: Colors.white,
           errorContainer: Color(0xFFFFDAD6),
           onErrorContainer: Color(0xFF93000A),
-          outline: Color(0xFF6F7A73),
-          outlineVariant: Color(0xFFBEC9C2),
+          outline: Color(0xFF5D7066),
+          outlineVariant: Color(0xFFBDCAC3),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF1FCF5),
+        scaffoldBackgroundColor: const Color(0xFFF4F8F5),
       ),
       home: const AssistantManagerScreen(),
     );
@@ -529,14 +529,14 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF141E1A),
+                color: Color(0xFF052418),
               ),
             ),
           ],
         ),
         content: const Text(
           'Are you sure you want to log out of the Assistant Manager terminal?',
-          style: TextStyle(fontSize: 13, color: Color(0xFF6F7A73)),
+          style: TextStyle(fontSize: 13, color: Color(0xFF5D7066)),
         ),
         actions: [
           TextButton(
@@ -544,7 +544,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
             child: const Text(
               'Cancel',
               style: TextStyle(
-                color: Color(0xFF6F7A73),
+                color: Color(0xFF5D7066),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -746,20 +746,29 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
         .toList();
   }
 
+  String _formatRunnerId(String rawId) {
+    final cleaned = rawId.trim().toUpperCase();
+    if (cleaned.startsWith('PK-') || cleaned.startsWith('ST-')) {
+      return cleaned;
+    }
+    return 'PK-$cleaned';
+  }
+
   void _assignDriverToVehicle(ParkedVehicleItem parked, String driverId) {
     final driver = _findDriverByCode(driverId);
+    final formattedId = _formatRunnerId(driverId);
     final targetSite = parked.siteName.isNotEmpty ? parked.siteName : _currentSiteName;
     if (driver != null) {
       if (!_isSameSite(driver.assignedSite, targetSite)) {
         _showToast(
-          'Cannot assign: Driver PK-$driverId (${driver.name}) is assigned to ${driver.assignedSite}, not $targetSite.',
+          'Cannot assign: Driver $formattedId (${driver.name}) is assigned to ${driver.assignedSite}, not $targetSite.',
           isError: true,
         );
         return;
       }
     }
 
-    final driverName = driver?.name ?? 'Driver $driverId';
+    final driverName = driver?.name ?? 'Driver $formattedId';
 
     setState(() {
       _selectedDriverByVehicleId[parked.id] = driverId;
@@ -782,26 +791,26 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
       },
     );
 
-    _showToast('Assigned Driver PK-$driverId ($driverName) to ${parked.plateNumber}');
+    _showToast('Assigned Driver $formattedId ($driverName) to ${parked.plateNumber}');
   }
 
   void _handleDispatchRetrieval(ParkedVehicleItem parked) {
     final runnerId = parked.assignedDriverId ?? _selectedDriverByVehicleId[parked.id] ?? '108';
     final runnerName = parked.assignedDriverName ?? _selectedDriverNameByVehicleId[parked.id] ?? runnerId;
+    final runnerLabel = _formatRunnerId(runnerId);
 
     // Check same-site enrollment
     final driver = _findDriverByCode(runnerId);
     if (driver != null) {
       if (!_isSameSite(driver.assignedSite, _currentSiteName)) {
         _showToast(
-          'Cannot assign: Driver PK-$runnerId (${driver.name}) is assigned to ${driver.assignedSite}, not $_currentSiteName.',
+          'Cannot assign: Driver $runnerLabel (${driver.name}) is assigned to ${driver.assignedSite}, not $_currentSiteName.',
           isError: true,
         );
         return;
       }
     }
 
-    final runnerLabel = 'PK-$runnerId';
     final now = DateTime.now();
     final timeStr = DateFormat('hh:mm a').format(now);
 
@@ -871,7 +880,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF1FCF5),
+      backgroundColor: const Color(0xFFF4F8F5),
       body: SafeArea(
         bottom: false,
         child: Stack(
@@ -919,7 +928,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
 
   Widget _buildTopAppBar() {
     return Container(
-      color: const Color(0xFFF1FCF5),
+      color: const Color(0xFFF4F8F5),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -944,7 +953,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                               letterSpacing: -0.2,
                             ),
                           ),
@@ -955,7 +964,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDAE5DE),
+                              color: const Color(0xFFD2DCD6),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Text(
@@ -963,7 +972,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF3F4944),
+                                color: Color(0xFF083B28),
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -976,7 +985,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           const Icon(
                             Icons.location_on,
                             size: 13,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                           ),
                           const SizedBox(width: 3),
                           Text(
@@ -984,7 +993,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF3F4944),
+                              color: Color(0xFF083B28),
                             ),
                           ),
                         ],
@@ -1002,10 +1011,10 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEBF6EF),
+                      color: const Color(0xFFF0F4F1),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: const Color(0xFFBEC9C2).withAlpha(100),
+                        color: const Color(0xFFBDCAC3).withAlpha(100),
                       ),
                     ),
                     child: Row(
@@ -1038,7 +1047,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                           ),
                         ),
                       ],
@@ -1100,7 +1109,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 child: _buildMetricTile(
                   dotColor: _waitingForParkingIntakes.isNotEmpty
                       ? const Color(0xFFD97706)
-                      : const Color(0xFF00513A),
+                      : const Color(0xFF0D573B),
                   isDotPulsing: _waitingForParkingIntakes.isNotEmpty,
                   label: 'Waiting',
                   value: _waitingForParkingIntakes.isNotEmpty
@@ -1110,7 +1119,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           : '0 Intake'),
                   valueColor: _waitingForParkingIntakes.isNotEmpty
                       ? const Color(0xFF92400E)
-                      : const Color(0xFF00513A),
+                      : const Color(0xFF0D573B),
                 ),
               ),
               const SizedBox(width: 6),
@@ -1120,11 +1129,11 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 child: () {
                   final activeRetrievals = _parkedItems.where((p) => p.isRetrievalRequested).length;
                   return _buildMetricTile(
-                    dotColor: activeRetrievals > 0 ? const Color(0xFFBA1A1A) : const Color(0xFF00513A),
+                    dotColor: activeRetrievals > 0 ? const Color(0xFFBA1A1A) : const Color(0xFF0D573B),
                     isDotPulsing: activeRetrievals > 0,
                     label: 'Retrievals',
                     value: '$activeRetrievals Active',
-                    valueColor: activeRetrievals > 0 ? const Color(0xFFBA1A1A) : const Color(0xFF00513A),
+                    valueColor: activeRetrievals > 0 ? const Color(0xFFBA1A1A) : const Color(0xFF0D573B),
                   );
                 }(),
               ),
@@ -1133,11 +1142,11 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
               // Metric 3: Parked Ready
               Expanded(
                 child: _buildMetricTile(
-                  dotColor: const Color(0xFF00513A),
+                  dotColor: const Color(0xFF0D573B),
                   isDotPulsing: false,
                   label: 'Parked',
                   value: '${_parkedItems.length} Ready',
-                  valueColor: const Color(0xFF141E1A),
+                  valueColor: const Color(0xFF052418),
                 ),
               ),
               const SizedBox(width: 6),
@@ -1150,11 +1159,11 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       .toList();
                   final onDutyCount = sameSiteDrivers.where((d) => d.isOnDuty).length;
                   return _buildMetricTile(
-                    dotColor: onDutyCount > 0 ? const Color(0xFF2D6955) : const Color(0xFF6F7A73),
+                    dotColor: onDutyCount > 0 ? const Color(0xFF19875A) : const Color(0xFF5D7066),
                     isDotPulsing: false,
                     label: 'Runners',
                     value: '$onDutyCount On-Duty',
-                    valueColor: onDutyCount > 0 ? const Color(0xFF00513A) : const Color(0xFF6F7A73),
+                    valueColor: onDutyCount > 0 ? const Color(0xFF0D573B) : const Color(0xFF5D7066),
                   );
                 }(),
               ),
@@ -1177,7 +1186,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(100)),
+        border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(100)),
       ),
       child: Row(
         children: [
@@ -1222,7 +1231,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                     height: 1.0,
                   ),
                 ),
@@ -1290,7 +1299,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 decoration: BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(100)),
+                  border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(100)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withAlpha(8),
@@ -1302,7 +1311,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 child: const Icon(
                   Icons.check_circle_outline_rounded,
                   size: 32,
-                  color: Color(0xFF00513A),
+                  color: Color(0xFF0D573B),
                 ),
               ),
               const SizedBox(height: 16),
@@ -1311,7 +1320,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
               const SizedBox(height: 6),
@@ -1320,7 +1329,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF6F7A73),
+                  color: Color(0xFF5D7066),
                   height: 1.4,
                 ),
               ),
@@ -1349,7 +1358,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       shape: BoxShape.circle,
                       color: activeRetrievalsCount > 0
                           ? const Color(0xFFBA1A1A)
-                          : const Color(0xFF00513A),
+                          : const Color(0xFF0D573B),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -1358,7 +1367,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF00513A),
+                      color: Color(0xFF0D573B),
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -1386,7 +1395,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     fontWeight: FontWeight.w800,
                     color: activeRetrievalsCount > 0
                         ? const Color(0xFFBA1A1A)
-                        : const Color(0xFF00513A),
+                        : const Color(0xFF0D573B),
                   ),
                 ),
               ),
@@ -1543,7 +1552,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       height: 7,
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -1552,7 +1561,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                         letterSpacing: 0.3,
                       ),
                     ),
@@ -1563,7 +1572,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                   ),
                 ),
               ],
@@ -1586,12 +1595,12 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   border: Border.all(
                     color: isRetrieval
                         ? const Color(0xFFFDA4AF)
-                        : const Color(0xFF00513A).withAlpha(40),
+                        : const Color(0xFF0D573B).withAlpha(40),
                   ),
                 ),
                 child: Icon(
                   parked.isEv ? Icons.electric_car_rounded : Icons.directions_car_rounded,
-                  color: isRetrieval ? const Color(0xFFBA1A1A) : const Color(0xFF00513A),
+                  color: isRetrieval ? const Color(0xFFBA1A1A) : const Color(0xFF0D573B),
                   size: 22,
                 ),
               ),
@@ -1608,7 +1617,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                             style: const TextStyle(
                               fontSize: 14.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                         ),
@@ -1632,7 +1641,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               color: parked.isPaid
-                                  ? const Color(0xFF00513A)
+                                  ? const Color(0xFF0D573B)
                                   : const Color(0xFF92400E),
                             ),
                           ),
@@ -1667,7 +1676,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               fontSize: 11.5,
-                              color: Color(0xFF6F7A73),
+                              color: Color(0xFF5D7066),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -1696,7 +1705,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.badge_rounded, size: 14, color: Color(0xFF00513A)),
+                    const Icon(Icons.badge_rounded, size: 14, color: Color(0xFF0D573B)),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -1704,7 +1713,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                           letterSpacing: 0.3,
                         ),
                       ),
@@ -1714,7 +1723,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       style: const TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF2D6955),
+                        color: Color(0xFF19875A),
                       ),
                     ),
                   ],
@@ -1734,7 +1743,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       style: const TextStyle(
                         fontSize: 11,
                         fontStyle: FontStyle.italic,
-                        color: Color(0xFF6F7A73),
+                        color: Color(0xFF5D7066),
                       ),
                     ),
                   ),
@@ -1745,7 +1754,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(140)),
+                      border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(140)),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
@@ -1757,9 +1766,9 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           currentAssignedId != null
                               ? 'Selected: ID $currentAssignedId'
                               : 'Select Driver by ID for this site...',
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF6F7A73)),
+                          style: const TextStyle(fontSize: 12, color: Color(0xFF5D7066)),
                         ),
-                        icon: const Icon(Icons.arrow_drop_down, color: Color(0xFF00513A)),
+                        icon: const Icon(Icons.arrow_drop_down, color: Color(0xFF0D573B)),
                         items: siteDrivers.map((d) {
                           final isSelected = d.id == currentAssignedId;
                           return DropdownMenuItem<String>(
@@ -1769,7 +1778,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: isSelected ? const Color(0xFF00513A) : const Color(0xFFE6F4EA),
+                                    color: isSelected ? const Color(0xFF0D573B) : const Color(0xFFE6F4EA),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
@@ -1777,7 +1786,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w800,
-                                      color: isSelected ? Colors.white : const Color(0xFF00513A),
+                                      color: isSelected ? Colors.white : const Color(0xFF0D573B),
                                     ),
                                   ),
                                 ),
@@ -1789,7 +1798,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                     style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF141E1A),
+                                      color: Color(0xFF052418),
                                     ),
                                   ),
                                 ),
@@ -1829,10 +1838,10 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: isSelected ? const Color(0xFF00513A) : Colors.white,
+                            color: isSelected ? const Color(0xFF0D573B) : Colors.white,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: isSelected ? const Color(0xFF00513A) : const Color(0xFFBEC9C2).withAlpha(160),
+                              color: isSelected ? const Color(0xFF0D573B) : const Color(0xFFBDCAC3).withAlpha(160),
                               width: isSelected ? 1.5 : 1,
                             ),
                             boxShadow: [
@@ -1849,7 +1858,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                               Icon(
                                 isSelected ? Icons.check_circle_rounded : Icons.person_outline_rounded,
                                 size: 13,
-                                color: isSelected ? Colors.white : const Color(0xFF00513A),
+                                color: isSelected ? Colors.white : const Color(0xFF0D573B),
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -1857,7 +1866,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
-                                  color: isSelected ? Colors.white : const Color(0xFF141E1A),
+                                  color: isSelected ? Colors.white : const Color(0xFF052418),
                                 ),
                               ),
                               const SizedBox(width: 3),
@@ -1866,7 +1875,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                 style: TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w500,
-                                  color: isSelected ? Colors.white70 : const Color(0xFF6F7A73),
+                                  color: isSelected ? Colors.white70 : const Color(0xFF5D7066),
                                 ),
                               ),
                             ],
@@ -1897,7 +1906,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00513A),
+                  backgroundColor: const Color(0xFF0D573B),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1921,7 +1930,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: currentAssignedId != null
-                      ? const Color(0xFF00513A)
+                      ? const Color(0xFF0D573B)
                       : const Color(0xFF9E9E9E),
                   foregroundColor: Colors.white,
                   elevation: 0,
@@ -1954,7 +1963,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   Icon(
                     Icons.history_rounded,
                     size: 18,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                   ),
                   SizedBox(width: 6),
                   Text(
@@ -1962,7 +1971,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF141E1A),
+                      color: Color(0xFF052418),
                       letterSpacing: 0.4,
                     ),
                   ),
@@ -1971,7 +1980,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFAFEDD4),
+                  color: const Color(0xFFD2F2E3),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -1979,7 +1988,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                   ),
                 ),
               ),
@@ -1991,9 +2000,9 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFFEBF6EF),
+              color: const Color(0xFFF0F4F1),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(80)),
+              border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(80)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2003,7 +2012,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     Icon(
                       Icons.verified_outlined,
                       size: 14,
-                      color: Color(0xFF00513A),
+                      color: Color(0xFF0D573B),
                     ),
                     SizedBox(width: 4),
                     Text(
@@ -2011,7 +2020,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF3F4944),
+                        color: Color(0xFF083B28),
                       ),
                     ),
                   ],
@@ -2021,7 +2030,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
               ],
@@ -2036,25 +2045,25 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(80)),
+                border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(80)),
               ),
               alignment: Alignment.center,
               child: const Column(
                 children: [
-                  Icon(Icons.history_rounded, color: Color(0xFF6F7A73), size: 36),
+                  Icon(Icons.history_rounded, color: Color(0xFF5D7066), size: 36),
                   SizedBox(height: 8),
                   Text(
                     'No Dispatches Yet',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF141E1A),
+                      color: Color(0xFF052418),
                     ),
                   ),
                   SizedBox(height: 2),
                   Text(
                     'Completed vehicle dispatches will be recorded here.',
-                    style: TextStyle(fontSize: 11, color: Color(0xFF6F7A73)),
+                    style: TextStyle(fontSize: 11, color: Color(0xFF5D7066)),
                   ),
                 ],
               ),
@@ -2075,8 +2084,8 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: hist.isJustDispatched
-              ? const Color(0xFF00513A).withAlpha(150)
-              : const Color(0xFFBEC9C2).withAlpha(120),
+              ? const Color(0xFF0D573B).withAlpha(150)
+              : const Color(0xFFBDCAC3).withAlpha(120),
           width: hist.isJustDispatched ? 1.5 : 1.0,
         ),
         boxShadow: [
@@ -2105,7 +2114,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFAFEDD4),
+                      color: const Color(0xFFD2F2E3),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -2114,7 +2123,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                         const Icon(
                           Icons.done_all,
                           size: 11,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                         ),
                         const SizedBox(width: 3),
                         Text(
@@ -2122,7 +2131,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                           ),
                         ),
                       ],
@@ -2134,7 +2143,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFDAE5DE),
+                      color: const Color(0xFFD2DCD6),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -2142,7 +2151,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF3F4944),
+                        color: Color(0xFF083B28),
                       ),
                     ),
                   ),
@@ -2183,7 +2192,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                   fontFamily: 'monospace',
                   fontSize: 10.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF00513A),
+                  color: Color(0xFF0D573B),
                 ),
               ),
             ],
@@ -2200,13 +2209,13 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE5F1EA),
+                  color: const Color(0xFFE6ECE8),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
@@ -2215,7 +2224,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     fontFamily: 'monospace',
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
               ),
@@ -2230,7 +2239,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF6F7A73),
+              color: Color(0xFF5D7066),
             ),
           ),
 
@@ -2241,7 +2250,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
             padding: const EdgeInsets.only(top: 8),
             decoration: const BoxDecoration(
               border: Border(
-                top: BorderSide(color: Color(0xFFE5F1EA)),
+                top: BorderSide(color: Color(0xFFE6ECE8)),
               ),
             ),
             child: Row(
@@ -2252,14 +2261,14 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     const Icon(
                       Icons.badge_outlined,
                       size: 14,
-                      color: Color(0xFF00513A),
+                      color: Color(0xFF0D573B),
                     ),
                     const SizedBox(width: 4),
                     const Text(
                       'Runner: ',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF6F7A73),
+                        color: Color(0xFF5D7066),
                       ),
                     ),
                     Text(
@@ -2267,7 +2276,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],
@@ -2331,7 +2340,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     ? Icons.warning_amber_rounded
                     : Icons.check_circle_rounded,
                 size: 18,
-                color: _isToastError ? Colors.white : const Color(0xFFA1F3CF),
+                color: _isToastError ? Colors.white : const Color(0xFFB7EDD5),
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -2358,10 +2367,10 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
   Widget _buildBottomNav() {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF1FCF5).withAlpha(245),
+        color: const Color(0xFFF4F8F5).withAlpha(245),
         border: Border(
           top: BorderSide(
-            color: const Color(0xFFBEC9C2).withAlpha(80),
+            color: const Color(0xFFBDCAC3).withAlpha(80),
             width: 1,
           ),
         ),
@@ -2378,10 +2387,10 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
         top: false,
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFEBF6EF),
+            color: const Color(0xFFF0F4F1),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: const Color(0xFFBEC9C2).withAlpha(80),
+              color: const Color(0xFFBDCAC3).withAlpha(80),
             ),
           ),
           padding: const EdgeInsets.all(4),
@@ -2401,13 +2410,13 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
                       color: _activeNavIndex == 0
-                          ? const Color(0xFF00513A)
+                          ? const Color(0xFF0D573B)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: _activeNavIndex == 0
                           ? [
                               BoxShadow(
-                                color: const Color(0xFF00513A).withAlpha(40),
+                                color: const Color(0xFF0D573B).withAlpha(40),
                                 blurRadius: 4,
                                 offset: const Offset(0, 1),
                               ),
@@ -2422,7 +2431,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           size: 16,
                           color: _activeNavIndex == 0
                               ? Colors.white
-                              : const Color(0xFF6F7A73),
+                              : const Color(0xFF5D7066),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -2434,7 +2443,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                 : FontWeight.w500,
                             color: _activeNavIndex == 0
                                 ? Colors.white
-                                : const Color(0xFF3F4944),
+                                : const Color(0xFF083B28),
                           ),
                         ),
                       ],
@@ -2458,13 +2467,13 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
                       color: _activeNavIndex == 1
-                          ? const Color(0xFF00513A)
+                          ? const Color(0xFF0D573B)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: _activeNavIndex == 1
                           ? [
                               BoxShadow(
-                                color: const Color(0xFF00513A).withAlpha(40),
+                                color: const Color(0xFF0D573B).withAlpha(40),
                                 blurRadius: 4,
                                 offset: const Offset(0, 1),
                               ),
@@ -2479,7 +2488,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                           size: 16,
                           color: _activeNavIndex == 1
                               ? Colors.white
-                              : const Color(0xFF6F7A73),
+                              : const Color(0xFF5D7066),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -2491,7 +2500,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                 : FontWeight.w500,
                             color: _activeNavIndex == 1
                                 ? Colors.white
-                                : const Color(0xFF3F4944),
+                                : const Color(0xFF083B28),
                           ),
                         ),
                         if (_newHistoryBadgeCount > 0) ...[
@@ -2504,7 +2513,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                             decoration: BoxDecoration(
                               color: _activeNavIndex == 1
                                   ? Colors.white
-                                  : const Color(0xFF00513A),
+                                  : const Color(0xFF0D573B),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
@@ -2513,7 +2522,7 @@ class _AssistantManagerScreenState extends State<AssistantManagerScreen>
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w800,
                                 color: _activeNavIndex == 1
-                                    ? const Color(0xFF00513A)
+                                    ? const Color(0xFF0D573B)
                                     : Colors.white,
                               ),
                             ),

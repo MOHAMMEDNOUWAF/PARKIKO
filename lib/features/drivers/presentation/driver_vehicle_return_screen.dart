@@ -192,7 +192,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF141E1A),
+                      color: const Color(0xFF052418),
                     ),
                   ),
                 ],
@@ -203,7 +203,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                 children: [
                   Text(
                     'Select the reason for delay in vehicle return to porch:',
-                    style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF3F4944)),
+                    style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF083B28)),
                   ),
                   const SizedBox(height: 12),
                   ...reasons.map((r) => RadioListTile<String>(
@@ -211,13 +211,13 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                         groupValue: selectedReason,
                         dense: true,
                         contentPadding: EdgeInsets.zero,
-                        activeColor: const Color(0xFF00513A),
+                        activeColor: const Color(0xFF0D573B),
                         title: Text(
                           r,
                           style: GoogleFonts.inter(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF141E1A),
+                            color: const Color(0xFF052418),
                           ),
                         ),
                         onChanged: (val) {
@@ -232,9 +232,9 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                     style: GoogleFonts.inter(fontSize: 12),
                     decoration: InputDecoration(
                       hintText: 'Additional notes (optional)...',
-                      hintStyle: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6F7A73)),
+                      hintStyle: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF5D7066)),
                       filled: true,
-                      fillColor: const Color(0xFFEBF6EF),
+                      fillColor: const Color(0xFFF0F4F1),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
@@ -250,7 +250,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                   child: Text(
                     'Cancel',
                     style: GoogleFonts.inter(
-                      color: const Color(0xFF6F7A73),
+                      color: const Color(0xFF5D7066),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -292,7 +292,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00513A),
+                    backgroundColor: const Color(0xFF0D573B),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
@@ -442,7 +442,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE5F1EA),
+                            color: const Color(0xFFE6ECE8),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -450,21 +450,21 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                             style: GoogleFonts.jetBrainsMono(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              color: const Color(0xFF3F4944),
+                              color: const Color(0xFF083B28),
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Row(
                           children: [
-                            const Icon(Icons.pin_drop, size: 13, color: Color(0xFF2D6955)),
+                            const Icon(Icons.pin_drop, size: 13, color: Color(0xFF19875A)),
                             const SizedBox(width: 2),
                             Text(
                               v.siteName.toLowerCase(),
                               style: GoogleFonts.inter(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF2D6955),
+                                color: const Color(0xFF19875A),
                               ),
                             ),
                           ],
@@ -477,14 +477,14 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF141E1A),
+                        color: const Color(0xFF052418),
                       ),
                     ),
                     Text(
                       v.keyTag != null && v.keyTag!.isNotEmpty ? 'Key Tag: ${v.keyTag}' : 'Valet Bay Inspection Cleared',
                       style: GoogleFonts.inter(
                         fontSize: 12,
-                        color: const Color(0xFF3F4944),
+                        color: const Color(0xFF083B28),
                       ),
                     ),
                   ],
@@ -493,9 +493,9 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDAE5DE).withAlpha(153),
+                  color: const Color(0xFFD2DCD6).withAlpha(153),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFF141E1A).withAlpha(204), width: 2),
+                  border: Border.all(color: const Color(0xFF052418).withAlpha(204), width: 2),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -505,7 +505,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                       style: GoogleFonts.inter(
                         fontSize: 8,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF00513A),
+                        color: const Color(0xFF0D573B),
                         letterSpacing: 1.5,
                       ),
                     ),
@@ -515,7 +515,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                       style: GoogleFonts.jetBrainsMono(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF141E1A),
+                        color: const Color(0xFF052418),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -525,7 +525,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
             ],
           ),
           const SizedBox(height: 14),
-          const Divider(color: Color(0xFFE5F1EA), height: 1),
+          const Divider(color: Color(0xFFE6ECE8), height: 1),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -536,7 +536,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                     width: 36,
                     height: 36,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFAFEDD4),
+                      color: Color(0xFFD2F2E3),
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
@@ -545,7 +545,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF326D59),
+                        color: const Color(0xFF083B28),
                       ),
                     ),
                   ),
@@ -558,7 +558,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xFF141E1A),
+                          color: const Color(0xFF052418),
                         ),
                       ),
                       Text(
@@ -566,7 +566,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                         style: GoogleFonts.jetBrainsMono(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: const Color(0xFF3F4944),
+                          color: const Color(0xFF083B28),
                         ),
                       ),
                     ],
@@ -585,7 +585,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00513A),
+                      color: const Color(0xFF0D573B),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
@@ -644,7 +644,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF141E1A),
+                  color: const Color(0xFF052418),
                   letterSpacing: 0.5,
                 ),
               ),
@@ -690,10 +690,10 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: isPaid ? const Color(0xFFAFEDD4).withAlpha(150) : const Color(0xFFFFDAD6),
+        color: isPaid ? const Color(0xFFD2F2E3).withAlpha(150) : const Color(0xFFFFDAD6),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isPaid ? const Color(0xFF00513A).withAlpha(80) : const Color(0xFFBA1A1A).withAlpha(100),
+          color: isPaid ? const Color(0xFF0D573B).withAlpha(80) : const Color(0xFFBA1A1A).withAlpha(100),
         ),
       ),
       child: Row(
@@ -702,7 +702,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
           Icon(
             isPaid ? Icons.check_circle : Icons.error_outline,
             size: 13,
-            color: isPaid ? const Color(0xFF00513A) : const Color(0xFFBA1A1A),
+            color: isPaid ? const Color(0xFF0D573B) : const Color(0xFFBA1A1A),
           ),
           const SizedBox(width: 4),
           Text(
@@ -710,7 +710,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
             style: GoogleFonts.inter(
               fontSize: 11,
               fontWeight: FontWeight.bold,
-              color: isPaid ? const Color(0xFF00513A) : const Color(0xFFBA1A1A),
+              color: isPaid ? const Color(0xFF0D573B) : const Color(0xFFBA1A1A),
             ),
           ),
         ],
@@ -732,10 +732,10 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isActive ? const Color(0xFFAFEDD4).withAlpha(180) : const Color(0xFFEBF6EF),
+          color: isActive ? const Color(0xFFD2F2E3).withAlpha(180) : const Color(0xFFF0F4F1),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isActive ? const Color(0xFF00513A) : const Color(0xFFBEC9C2),
+            color: isActive ? const Color(0xFF0D573B) : const Color(0xFFBDCAC3),
             width: isActive ? 2 : 1,
           ),
         ),
@@ -745,14 +745,14 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: isActive ? const Color(0xFFAFEDD4) : const Color(0xFFDAE5DE),
+                color: isActive ? const Color(0xFFD2F2E3) : const Color(0xFFD2DCD6),
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
               child: Icon(
                 icon,
                 size: 20,
-                color: isActive ? const Color(0xFF00513A) : const Color(0xFF3F4944),
+                color: isActive ? const Color(0xFF0D573B) : const Color(0xFF083B28),
               ),
             ),
             const SizedBox(height: 8),
@@ -761,7 +761,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF141E1A),
+                color: const Color(0xFF052418),
                 height: 1.1,
               ),
               textAlign: TextAlign.center,
@@ -771,7 +771,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
               subtitle,
               style: GoogleFonts.inter(
                 fontSize: 10,
-                color: const Color(0xFF3F4944),
+                color: const Color(0xFF083B28),
               ),
             ),
             const SizedBox(height: 8),
@@ -781,7 +781,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                 Icon(
                   isActive ? Icons.check_circle : Icons.radio_button_unchecked,
                   size: 15,
-                  color: isActive ? const Color(0xFF00513A) : const Color(0xFF6F7A73),
+                  color: isActive ? const Color(0xFF0D573B) : const Color(0xFF5D7066),
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -789,7 +789,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
-                    color: isActive ? const Color(0xFF00513A) : const Color(0xFF6F7A73),
+                    color: isActive ? const Color(0xFF0D573B) : const Color(0xFF5D7066),
                   ),
                 ),
               ],
@@ -875,7 +875,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
         TextButton(
           onPressed: _isReleasing ? null : _openReportDelayDialog,
           style: TextButton.styleFrom(
-            foregroundColor: const Color(0xFF6F7A73),
+            foregroundColor: const Color(0xFF5D7066),
             padding: const EdgeInsets.symmetric(vertical: 10),
           ),
           child: Text(
@@ -897,8 +897,8 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
         ElevatedButton(
           onPressed: null,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF006D2D),
-            disabledBackgroundColor: const Color(0xFF006D2D),
+            backgroundColor: const Color(0xFF073322),
+            disabledBackgroundColor: const Color(0xFF073322),
             disabledForegroundColor: const Color(0xFF74F18D),
             padding: const EdgeInsets.symmetric(vertical: 14),
             shape: RoundedRectangleBorder(
@@ -927,7 +927,7 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: const Color(0xFFE8F5E9),
-            border: Border.all(color: const Color(0xFF006D2D).withAlpha(80)),
+            border: Border.all(color: const Color(0xFF073322).withAlpha(80)),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(
@@ -935,14 +935,14 @@ class _DriverVehicleReturnScreenState extends State<DriverVehicleReturnScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.verified, size: 18, color: Color(0xFF006D2D)),
+                  const Icon(Icons.verified, size: 18, color: Color(0xFF073322)),
                   const SizedBox(width: 6),
                   Text(
                     'Return Confirmed & Bay Released!',
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF006D2D),
+                      color: const Color(0xFF073322),
                     ),
                   ),
                 ],

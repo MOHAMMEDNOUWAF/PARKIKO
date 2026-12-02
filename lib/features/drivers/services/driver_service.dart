@@ -284,27 +284,90 @@ class DriverService extends ChangeNotifier {
         };
 
         await FirebaseFirestore.instance
-            .collection('valet_intakes')
+            .collection(FirebaseService.intakesCollection)
             .doc(intakeId)
             .set(updatePayload, SetOptions(merge: true));
+
+        final ticketPayload = _buildTicketStatusSyncPayload(status, extraData);
 
         await FirebaseFirestore.instance
             .collection(FirebaseService.ticketsCollection)
             .doc(intakeId)
-            .set({
-              'statusText': status == 'waiting_for_parking'
-                  ? 'WAITING FOR PARKING'
-                  : status.toUpperCase(),
-              'waitingForParkingAt': FieldValue.serverTimestamp(),
-              'updatedAt': FieldValue.serverTimestamp(),
-              ...?extraData,
-            }, SetOptions(merge: true));
+            .set(ticketPayload, SetOptions(merge: true));
 
         debugPrint('[DriverService] Intake $intakeId updated to $status in Firestore.');
       } catch (e) {
         debugPrint('[DriverService] Error updating intake status in Firestore: $e');
       }
     }
+  }
+
+  /// Maps field intake status strings to canonical `tickets` lifecycle fields.
+  Map<String, dynamic> _buildTicketStatusSyncPayload(
+    String status,
+    Map<String, dynamic>? extraData,
+  ) {
+    final normalized = status.trim().toLowerCase();
+    late final OperationalStatus opStatus;
+    late final TicketLifecycleStatus lifecycle;
+    late final String statusText;
+    final extraTimestamps = <String, dynamic>{};
+
+    switch (normalized) {
+      case 'intake_registered':
+      case 'waiting_for_parking':
+        opStatus = OperationalStatus.inTransit;
+        lifecycle = TicketLifecycleStatus.vehicleReceived;
+        statusText = 'WAITING FOR PARKING';
+        extraTimestamps['waitingForParkingAt'] = FieldValue.serverTimestamp();
+        break;
+      case 'parked':
+        opStatus = OperationalStatus.occupied;
+        lifecycle = TicketLifecycleStatus.parked;
+        statusText = 'PARKED';
+        extraTimestamps['parkedAt'] = FieldValue.serverTimestamp();
+        break;
+      case 'retrieval_requested':
+        opStatus = OperationalStatus.queue;
+        lifecycle = TicketLifecycleStatus.retrievalRequested;
+        statusText = 'RETRIEVAL_REQUESTED';
+        extraTimestamps['retrievalRequestedAt'] = FieldValue.serverTimestamp();
+        break;
+      case 'dispatched':
+      case 'dispatched_delayed':
+        opStatus = OperationalStatus.inTransit;
+        lifecycle = TicketLifecycleStatus.retrieving;
+        statusText = normalized.toUpperCase();
+        extraTimestamps['retrievalStartedAt'] = FieldValue.serverTimestamp();
+        break;
+      case 'retrieved':
+        opStatus = OperationalStatus.available;
+        lifecycle = TicketLifecycleStatus.vehicleRetrieved;
+        statusText = 'RETRIEVED';
+        extraTimestamps['retrievedAt'] = FieldValue.serverTimestamp();
+        break;
+      case 'completed':
+        opStatus = OperationalStatus.custom;
+        lifecycle = TicketLifecycleStatus.completed;
+        statusText = 'COMPLETED';
+        extraTimestamps['completedAt'] = FieldValue.serverTimestamp();
+        extraTimestamps['checkOutTime'] = FieldValue.serverTimestamp();
+        break;
+      default:
+        opStatus = OperationalStatus.available;
+        lifecycle = TicketLifecycleStatus.fromString(status);
+        statusText = status.toUpperCase();
+        break;
+    }
+
+    return <String, dynamic>{
+      ...?extraData,
+      'status': opStatus.name,
+      'lifecycleStatus': lifecycle.value,
+      'statusText': statusText,
+      ...extraTimestamps,
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
   }
 
   /// Records payment directly on the intake and syncs to Firestore
@@ -340,14 +403,19 @@ class DriverService extends ChangeNotifier {
         };
 
         await FirebaseFirestore.instance
-            .collection('valet_intakes')
+            .collection(FirebaseService.intakesCollection)
             .doc(intakeId)
             .set(payload, SetOptions(merge: true));
 
         await FirebaseFirestore.instance
             .collection(FirebaseService.ticketsCollection)
             .doc(intakeId)
-            .set(payload, SetOptions(merge: true));
+            .set({
+              ...payload,
+              'isPaid': true,
+              'amount': amount,
+              'updatedAt': FieldValue.serverTimestamp(),
+            }, SetOptions(merge: true));
         debugPrint('[DriverService] Payment for $intakeId synced to Firestore ($statusStr).');
       } catch (e) {
         debugPrint('[DriverService] Error updating payment in Firestore: $e');

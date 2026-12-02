@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ParkikoLogo extends StatelessWidget {
   final double? size;
@@ -21,17 +22,17 @@ class ParkikoLogo extends StatelessWidget {
     final effectiveWidth = width ?? size ?? 32.0;
     final effectiveHeight = height ?? size ?? 32.0;
 
-    Widget image = Image.asset(
-      'assets/icons/parkiko.png',
+    final Widget image = SvgPicture.asset(
+      'assets/icons/parkiko_logo.svg',
       width: effectiveWidth,
       height: effectiveHeight,
       fit: fit,
-      errorBuilder: (context, error, stackTrace) {
+      placeholderBuilder: (context) {
         return Container(
           width: effectiveWidth,
           height: effectiveHeight,
           decoration: BoxDecoration(
-            color: const Color(0xFF0F6B4F),
+            color: const Color(0xFF167A53),
             borderRadius: borderRadius ?? BorderRadius.circular(effectiveWidth * 0.22),
           ),
           child: Icon(Icons.local_parking, color: Colors.white, size: effectiveWidth * 0.6),

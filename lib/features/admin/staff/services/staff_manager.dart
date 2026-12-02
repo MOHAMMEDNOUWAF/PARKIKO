@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import '../../../../core/services/firebase_service.dart';
+import '../../../auth/services/user_id_resolver.dart';
 import '../models/staff_model.dart';
 
 /// Central singleton service managing staff/drivers enrolled by administrators,
@@ -86,42 +87,7 @@ class StaffManager extends ChangeNotifier {
     _staff.add(member);
     notifyListeners();
 
-    if (FirebaseService.isInitialized) {
-      try {
-        final firestore = FirebaseFirestore.instance;
-        await firestore
-            .collection(FirebaseService.staffCollection)
-            .doc(member.id)
-            .set(member.toMap(includePassword: false), SetOptions(merge: true));
-
-        final roleStr = member.isAdmin
-            ? 'ADMIN'
-            : (member.isAssistantManager
-                ? 'ASSISTANT MANAGER'
-                : (member.isManager ? 'MANAGER' : 'VALET'));
-        await firestore.collection('users').doc(member.id).set({
-          'uid': member.id,
-          'userId': member.id,
-          'name': member.name,
-          'phone': member.phone,
-          'role': roleStr,
-          'status': member.isOnDuty ? 'ACTIVE' : 'SUSPENDED',
-          'organizationId': member.assignedSite,
-          'locationIds': [member.assignedSite],
-          'updatedAt': FieldValue.serverTimestamp(),
-        }, SetOptions(merge: true)).catchError((_) {});
-
-        await firestore.collection('user_mappings').doc(member.id.toLowerCase().trim()).set({
-          'uid': member.id,
-          'email': '${member.id.toLowerCase().trim()}@parkiko.internal',
-          'role': roleStr,
-        }, SetOptions(merge: true)).catchError((_) {});
-
-        debugPrint('[StaffManager] Staff ${member.id} (${member.name}) saved to Firestore.');
-      } catch (e) {
-        debugPrint('[StaffManager] Error saving staff to Firestore: $e');
-      }
-    }
+    await _syncMemberToFirestore(member, actionLabel: 'saved');
   }
 
   /// Updates an existing staff member in memory and Firestore.
@@ -129,18 +95,57 @@ class StaffManager extends ChangeNotifier {
     final index = _staff.indexWhere((s) => s.id.toLowerCase() == member.id.toLowerCase());
     if (index != -1) {
       _staff[index] = member;
-      notifyListeners();
+    } else {
+      _staff.add(member);
     }
+    notifyListeners();
 
-    if (FirebaseService.isInitialized) {
-      try {
-        await FirebaseFirestore.instance
-            .collection(FirebaseService.staffCollection)
-            .doc(member.id)
-            .set(member.toMap(includePassword: false), SetOptions(merge: true));
-      } catch (e) {
-        debugPrint('[StaffManager] Error updating staff in Firestore: $e');
-      }
+    await _syncMemberToFirestore(member, actionLabel: 'updated');
+  }
+
+  Future<void> _syncMemberToFirestore(
+    StaffModel member, {
+    required String actionLabel,
+  }) async {
+    if (!FirebaseService.isInitialized) return;
+
+    try {
+      final firestore = FirebaseFirestore.instance;
+      await firestore
+          .collection(FirebaseService.staffCollection)
+          .doc(member.id)
+          .set(member.toMap(includePassword: false), SetOptions(merge: true));
+
+      final roleStr = member.isAdmin
+          ? 'ADMIN'
+          : (member.isAssistantManager
+              ? 'ASSISTANT MANAGER'
+              : (member.isManager ? 'MANAGER' : 'VALET'));
+
+      final cleanId = member.id.toLowerCase().trim();
+
+      await firestore.collection(FirebaseService.usersCollection).doc(member.id).set({
+        'uid': member.id,
+        'userId': member.id,
+        'name': member.name,
+        'phone': member.phone,
+        'role': roleStr,
+        'status': member.isOnDuty ? 'ACTIVE' : 'SUSPENDED',
+        'organizationId': member.assignedSite,
+        'locationIds': [member.assignedSite],
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)).catchError((_) {});
+
+      await firestore.collection(FirebaseService.userMappingsCollection).doc(cleanId).set({
+        'uid': member.id,
+        'userId': member.id,
+        'email': '$cleanId@${UserIdResolver.defaultTenantDomain}',
+        'role': roleStr,
+      }, SetOptions(merge: true)).catchError((_) {});
+
+      debugPrint('[StaffManager] Staff ${member.id} (${member.name}) $actionLabel to Firestore ($roleStr).');
+    } catch (e) {
+      debugPrint('[StaffManager] Error saving staff to Firestore: $e');
     }
   }
 

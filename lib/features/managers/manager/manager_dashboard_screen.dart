@@ -31,28 +31,28 @@ class ParkikoManagerApp extends StatelessWidget {
         fontFamily: 'Inter',
         colorScheme: const ColorScheme(
           brightness: Brightness.light,
-          primary: Color(0xFF00513A),
+          primary: Color(0xFF0D573B),
           onPrimary: Colors.white,
-          primaryContainer: Color(0xFF0F6B4F),
-          onPrimaryContainer: Color(0xFF97E8C5),
-          secondary: Color(0xFF2D6955),
+          primaryContainer: Color(0xFF167A53),
+          onPrimaryContainer: Color(0xFF2EB87B),
+          secondary: Color(0xFF19875A),
           onSecondary: Colors.white,
-          secondaryContainer: Color(0xFFAFEDD4),
-          onSecondaryContainer: Color(0xFF326D59),
-          surface: Color(0xFFF1FCF5),
-          onSurface: Color(0xFF141E1A),
+          secondaryContainer: Color(0xFFD2F2E3),
+          onSecondaryContainer: Color(0xFF083B28),
+          surface: Color(0xFFF4F8F5),
+          onSurface: Color(0xFF052418),
           surfaceContainerLowest: Colors.white,
-          surfaceContainerLow: Color(0xFFEBF6EF),
-          surfaceContainer: Color(0xFFE5F1EA),
-          surfaceContainerHigh: Color(0xFFDFEBE4),
+          surfaceContainerLow: Color(0xFFF0F4F1),
+          surfaceContainer: Color(0xFFE6ECE8),
+          surfaceContainerHigh: Color(0xFFDCE4DF),
           error: Color(0xFFBA1A1A),
           onError: Colors.white,
           errorContainer: Color(0xFFFFDAD6),
           onErrorContainer: Color(0xFF93000A),
-          outline: Color(0xFF6F7A73),
-          outlineVariant: Color(0xFFBEC9C2),
+          outline: Color(0xFF5D7066),
+          outlineVariant: Color(0xFFBDCAC3),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF1FCF5),
+        scaffoldBackgroundColor: const Color(0xFFF4F8F5),
       ),
       home: const ManagerAuthWrapper(),
     );
@@ -488,7 +488,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         height: 4,
                         margin: const EdgeInsets.only(bottom: 16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFBEC9C2),
+                          color: const Color(0xFFBDCAC3),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -521,14 +521,14 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                   style: TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF141E1A),
+                                    color: Color(0xFF052418),
                                   ),
                                 ),
                                 Text(
                                   vehicle.vehicleName,
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF6F7A73),
+                                    color: Color(0xFF5D7066),
                                   ),
                                 ),
                               ],
@@ -538,7 +538,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         IconButton(
                           icon: const Icon(Icons.close, size: 20),
                           onPressed: () => Navigator.pop(ctx),
-                          color: const Color(0xFF6F7A73),
+                          color: const Color(0xFF5D7066),
                         ),
                       ],
                     ),
@@ -548,9 +548,9 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1FCF5),
+                        color: const Color(0xFFF4F8F5),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFAFEDD4)),
+                        border: Border.all(color: const Color(0xFFD2F2E3)),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -565,7 +565,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     vertical: 3,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFDAE5DE),
+                                    color: const Color(0xFFD2DCD6),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
@@ -574,7 +574,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                       fontFamily: 'monospace',
                                       fontWeight: FontWeight.w700,
                                       fontSize: 12,
-                                      color: Color(0xFF141E1A),
+                                      color: Color(0xFF052418),
                                     ),
                                   ),
                                 ),
@@ -585,7 +585,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                       : 'Driver: ${vehicle.driverName} (${vehicle.driverStaffId})',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF3F4944),
+                                    color: Color(0xFF083B28),
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -601,7 +601,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                 'Fee Due',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: Color(0xFF6F7A73),
+                                  color: Color(0xFF5D7066),
                                 ),
                               ),
                               Text(
@@ -609,7 +609,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF00513A),
+                                  color: Color(0xFF0D573B),
                                 ),
                               ),
                             ],
@@ -625,7 +625,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -652,7 +652,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                 border: Border.all(
                                   color: selectedMode == 'cash'
                                       ? const Color(0xFFFFA000)
-                                      : const Color(0xFFBEC9C2),
+                                      : const Color(0xFFBDCAC3),
                                   width: selectedMode == 'cash' ? 2 : 1,
                                 ),
                               ),
@@ -662,7 +662,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     Icons.payments,
                                     color: selectedMode == 'cash'
                                         ? const Color(0xFFFFA000)
-                                        : const Color(0xFF6F7A73),
+                                        : const Color(0xFF5D7066),
                                     size: 26,
                                   ),
                                   const SizedBox(height: 6),
@@ -671,7 +671,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 12,
-                                      color: Color(0xFF141E1A),
+                                      color: Color(0xFF052418),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
@@ -679,7 +679,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     'Desk Handover',
                                     style: TextStyle(
                                       fontSize: 10,
-                                      color: Color(0xFF6F7A73),
+                                      color: Color(0xFF5D7066),
                                     ),
                                   ),
                                 ],
@@ -709,7 +709,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                 border: Border.all(
                                   color: selectedMode == 'online'
                                       ? const Color(0xFFFFA000)
-                                      : const Color(0xFFBEC9C2),
+                                      : const Color(0xFFBDCAC3),
                                   width: selectedMode == 'online' ? 2 : 1,
                                 ),
                               ),
@@ -719,7 +719,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     Icons.qr_code_2,
                                     color: selectedMode == 'online'
                                         ? const Color(0xFFFFA000)
-                                        : const Color(0xFF6F7A73),
+                                        : const Color(0xFF5D7066),
                                     size: 26,
                                   ),
                                   const SizedBox(height: 6),
@@ -728,7 +728,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 12,
-                                      color: Color(0xFF141E1A),
+                                      color: Color(0xFF052418),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
@@ -736,7 +736,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                     'Dynamic QR / POS',
                                     style: TextStyle(
                                       fontSize: 10,
-                                      color: Color(0xFF6F7A73),
+                                      color: Color(0xFF5D7066),
                                     ),
                                   ),
                                 ],
@@ -807,6 +807,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
     );
 
     // Explicitly update DriverService intake payment model & Firestore
+    // (preserves operational status such as 'parked' without reverting it)
     DriverService.instance.updateIntakePayment(
       vehicle.id,
       paymentMode: mode,
@@ -814,23 +815,11 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
       siteName: resolvedSite,
     );
 
-    // Sync payment metadata to DriverService / Firestore
-    DriverService.instance.updateIntakeStatus(
-      vehicle.id,
-      (vehicle.status == PaymentStatus.parked) ? 'parked' : 'waiting_for_parking',
-      extraData: {
-        'paymentMode': mode,
-        'paymentStatus': mode == 'cash' ? 'paid_cash' : 'paid_online',
-        'paymentAmount': vehicle.tariffAmount,
-        'paidSite': resolvedSite,
-      },
-    );
-
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.check_circle, color: Color(0xFFAFEDD4), size: 18),
+            const Icon(Icons.check_circle, color: Color(0xFFD2F2E3), size: 18),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -841,7 +830,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           ],
         ),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF00513A),
+        backgroundColor: const Color(0xFF0D573B),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         duration: const Duration(seconds: 3),
       ),
@@ -883,7 +872,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           ],
         ),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF141E1A),
+        backgroundColor: const Color(0xFF052418),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         duration: const Duration(seconds: 3),
       ),
@@ -931,7 +920,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF141E1A),
+                          color: Color(0xFF052418),
                           letterSpacing: -0.2,
                         ),
                       ),
@@ -942,16 +931,16 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE5F1EA),
+                          color: const Color(0xFFE6ECE8),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFFAFEDD4)),
+                          border: Border.all(color: const Color(0xFFD2F2E3)),
                         ),
                         child: const Text(
                           'DECK MGR',
                           style: TextStyle(
                             fontSize: 9,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                             letterSpacing: 0.4,
                           ),
                         ),
@@ -961,7 +950,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                   const SizedBox(height: 2),
                   Row(
                     children: [
-                      const Icon(Icons.circle, size: 7, color: Color(0xFF00513A)),
+                      const Icon(Icons.circle, size: 7, color: Color(0xFF0D573B)),
                       const SizedBox(width: 4),
                       Text(
                         '$managerName • Duty Active',
@@ -970,7 +959,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF3F4944),
+                          color: Color(0xFF083B28),
                         ),
                       ),
                     ],
@@ -982,7 +971,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout, color: Color(0xFF6F7A73), size: 20),
+            icon: const Icon(Icons.logout, color: Color(0xFF5D7066), size: 20),
             tooltip: 'Logout of Manager Deck',
             onPressed: () {
               showDialog(
@@ -1069,7 +1058,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(80)),
+        border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(80)),
       ),
       alignment: Alignment.center,
       child: Column(
@@ -1077,7 +1066,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           Icon(
             isFiltered ? Icons.filter_alt_off_outlined : Icons.directions_car_filled_outlined,
             size: 40,
-            color: const Color(0xFF6F7A73),
+            color: const Color(0xFF5D7066),
           ),
           const SizedBox(height: 10),
           Text(
@@ -1087,7 +1076,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF141E1A),
+              color: Color(0xFF052418),
             ),
           ),
           const SizedBox(height: 4),
@@ -1096,7 +1085,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                 ? 'Tap another filter above or reset to view all vehicles.'
                 : 'Vehicles checked in by drivers will appear here live in real-time.',
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF6F7A73)),
+            style: const TextStyle(fontSize: 12, color: Color(0xFF5D7066)),
           ),
           if (isFiltered) ...[
             const SizedBox(height: 12),
@@ -1109,7 +1098,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               icon: const Icon(Icons.clear_all, size: 16),
               label: const Text('Show All Vehicles'),
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF00513A),
+                foregroundColor: const Color(0xFF0D573B),
               ),
             ),
           ],
@@ -1123,9 +1112,9 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFEBF6EF),
+        color: const Color(0xFFF0F4F1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFAFEDD4)),
+        border: Border.all(color: const Color(0xFFD2F2E3)),
       ),
       child: Row(
         children: [
@@ -1138,7 +1127,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             child: const Icon(
               Icons.my_location,
               size: 20,
-              color: Color(0xFF00513A),
+              color: Color(0xFF0D573B),
             ),
           ),
           const SizedBox(width: 10),
@@ -1151,7 +1140,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -1159,7 +1148,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                   'Sub-level Deck B1 • ₹${_getTariffForSite(_currentSiteName).toStringAsFixed(0)} Tariff Rate',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                   ),
                 ),
               ],
@@ -1168,19 +1157,19 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFFAFEDD4),
+              color: const Color(0xFFD2F2E3),
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Row(
               children: [
-                Icon(Icons.circle, size: 6, color: Color(0xFF00513A)),
+                Icon(Icons.circle, size: 6, color: Color(0xFF0D573B)),
                 SizedBox(width: 4),
                 Text(
                   'Live Sync',
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                   ),
                 ),
               ],
@@ -1214,18 +1203,18 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               duration: const Duration(milliseconds: 180),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
-                color: isPaidSelected ? const Color(0xFFF1FCF5) : Colors.white,
+                color: isPaidSelected ? const Color(0xFFF4F8F5) : Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: isPaidSelected
-                      ? const Color(0xFF00513A)
-                      : const Color(0xFFBEC9C2).withAlpha(128),
+                      ? const Color(0xFF0D573B)
+                      : const Color(0xFFBDCAC3).withAlpha(128),
                   width: isPaidSelected ? 2 : 1,
                 ),
                 boxShadow: isPaidSelected
                     ? [
                         BoxShadow(
-                          color: const Color(0xFF00513A).withAlpha(25),
+                          color: const Color(0xFF0D573B).withAlpha(25),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -1245,7 +1234,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                             ),
                           ),
                           if (isPaidSelected) ...[
@@ -1253,7 +1242,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF00513A),
+                                color: const Color(0xFF0D573B),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: const Text(
@@ -1271,13 +1260,13 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       Container(
                         padding: const EdgeInsets.all(4),
                         decoration: const BoxDecoration(
-                          color: Color(0xFFAFEDD4),
+                          color: Color(0xFFD2F2E3),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.check,
                           size: 12,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                         ),
                       ),
                     ],
@@ -1292,7 +1281,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -1300,7 +1289,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         'cleared',
                         style: TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF6F7A73),
+                          color: Color(0xFF5D7066),
                         ),
                       ),
                     ],
@@ -1310,7 +1299,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                     isPaidSelected ? 'Tap to view all' : 'All receipts synced',
                     style: TextStyle(
                       fontSize: 9.5,
-                      color: const Color(0xFF00513A),
+                      color: const Color(0xFF0D573B),
                       fontWeight: isPaidSelected ? FontWeight.w700 : FontWeight.w500,
                     ),
                   ),
@@ -1451,7 +1440,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(128)),
+              border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(128)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1464,19 +1453,19 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF3F4944),
+                        color: Color(0xFF083B28),
                       ),
                     ),
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: const BoxDecoration(
-                        color: Color(0xFFE5F1EA),
+                        color: Color(0xFFE6ECE8),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.badge,
                         size: 12,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],
@@ -1491,7 +1480,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -1499,7 +1488,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       'active',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF6F7A73),
+                        color: Color(0xFF5D7066),
                       ),
                     ),
                   ],
@@ -1509,7 +1498,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                   'All on duty',
                   style: TextStyle(
                     fontSize: 9.5,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -1532,7 +1521,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             count: _vehicles.length,
             isSelected: _paymentFilter == VehiclePaymentFilter.all,
             onTap: () => setState(() => _paymentFilter = VehiclePaymentFilter.all),
-            selectedColor: const Color(0xFF141E1A),
+            selectedColor: const Color(0xFF052418),
           ),
           const SizedBox(width: 8),
           _buildFilterChip(
@@ -1548,7 +1537,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             count: _paidCount,
             isSelected: _paymentFilter == VehiclePaymentFilter.paid,
             onTap: () => setState(() => _paymentFilter = VehiclePaymentFilter.paid),
-            selectedColor: const Color(0xFF00513A),
+            selectedColor: const Color(0xFF0D573B),
           ),
         ],
       ),
@@ -1573,7 +1562,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           color: isSelected ? selectedColor : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? selectedColor : const Color(0xFFBEC9C2).withAlpha(128),
+            color: isSelected ? selectedColor : const Color(0xFFBDCAC3).withAlpha(128),
           ),
           boxShadow: isSelected
               ? [
@@ -1593,7 +1582,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                color: isSelected ? Colors.white : const Color(0xFF3F4944),
+                color: isSelected ? Colors.white : const Color(0xFF083B28),
               ),
             ),
             const SizedBox(width: 6),
@@ -1602,7 +1591,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               decoration: BoxDecoration(
                 color: isSelected
                     ? Colors.white.withAlpha(60)
-                    : const Color(0xFFE5F1EA),
+                    : const Color(0xFFE6ECE8),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
@@ -1610,7 +1599,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
-                  color: isSelected ? Colors.white : const Color(0xFF00513A),
+                  color: isSelected ? Colors.white : const Color(0xFF0D573B),
                 ),
               ),
             ),
@@ -1735,19 +1724,19 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         ? const Color(0xFFBA1A1A)
         : (isWaiting
             ? const Color(0xFFF59E0B)
-            : const Color(0xFF00513A));
+            : const Color(0xFF0D573B));
 
     final Color cardBorderColor = (isUnpaid || isParked)
         ? const Color(0xFFFFDAD6)
         : (isWaiting
             ? const Color(0xFFFDE68A)
-            : (isPaid || isRetrieving ? const Color(0xFFAFEDD4) : const Color(0xFFFCD34D)));
+            : (isPaid || isRetrieving ? const Color(0xFFD2F2E3) : const Color(0xFFFCD34D)));
 
     final Color cardBgColor = (isUnpaid || isParked)
         ? const Color(0xFFFFF8F7)
         : (isWaiting
             ? const Color(0xFFFFFBEB)
-            : const Color(0xFFF1FCF5));
+            : const Color(0xFFF4F8F5));
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -1793,7 +1782,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                         ),
@@ -1815,7 +1804,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDAE5DE),
+                            color: const Color(0xFFD2DCD6),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -1825,7 +1814,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                               fontWeight: FontWeight.w700,
                               fontSize: 12,
                               letterSpacing: 0.5,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                         ),
@@ -1872,7 +1861,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                           size: 14,
                           color: (isUnpaid || isParked)
                               ? const Color(0xFFBA1A1A)
-                              : (isWaiting ? const Color(0xFFD97706) : const Color(0xFF00513A)),
+                              : (isWaiting ? const Color(0xFFD97706) : const Color(0xFF0D573B)),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -1881,8 +1870,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: (isUnpaid || isParked)
-                                ? const Color(0xFF141E1A)
-                                : (isWaiting ? const Color(0xFF92400E) : const Color(0xFF00513A)),
+                                ? const Color(0xFF052418)
+                                : (isWaiting ? const Color(0xFF92400E) : const Color(0xFF0D573B)),
                           ),
                         ),
                       ],
@@ -1901,7 +1890,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                               const Icon(
                                 Icons.badge_outlined,
                                 size: 15,
-                                color: Color(0xFF6F7A73),
+                                color: Color(0xFF5D7066),
                               ),
                               const SizedBox(width: 6),
                               Expanded(
@@ -1912,7 +1901,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                                   style: const TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF3F4944),
+                                    color: Color(0xFF083B28),
                                   ),
                                 ),
                               ),
@@ -1969,19 +1958,19 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFFD1FAE5),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFAFEDD4)),
+            border: Border.all(color: const Color(0xFFD2F2E3)),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.check_circle_rounded, size: 10, color: Color(0xFF00513A)),
+              Icon(Icons.check_circle_rounded, size: 10, color: Color(0xFF0D573B)),
               SizedBox(width: 4),
               Text(
                 'PAID (CASH)',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF00513A),
+                  color: Color(0xFF0D573B),
                 ),
               ),
             ],
@@ -1994,19 +1983,19 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFFD1FAE5),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFAFEDD4)),
+            border: Border.all(color: const Color(0xFFD2F2E3)),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.check_circle_rounded, size: 10, color: Color(0xFF00513A)),
+              Icon(Icons.check_circle_rounded, size: 10, color: Color(0xFF0D573B)),
               SizedBox(width: 4),
               Text(
                 'PAID (ONLINE)',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF00513A),
+                  color: Color(0xFF0D573B),
                 ),
               ),
             ],
@@ -2017,20 +2006,20 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
           decoration: BoxDecoration(
-            color: const Color(0xFFAFEDD4),
+            color: const Color(0xFFD2F2E3),
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.directions_car, size: 10, color: Color(0xFF00513A)),
+              Icon(Icons.directions_car, size: 10, color: Color(0xFF0D573B)),
               SizedBox(width: 4),
               Text(
                 'RETRIEVAL DISPATCHED',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF00513A),
+                  color: Color(0xFF0D573B),
                 ),
               ),
             ],
@@ -2041,7 +2030,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
           decoration: BoxDecoration(
-            color: const Color(0xFFDAE5DE),
+            color: const Color(0xFFD2DCD6),
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Text(
@@ -2049,7 +2038,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF3F4944),
+              color: Color(0xFF083B28),
             ),
           ),
         );
@@ -2154,7 +2143,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
           ),
         ),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF00513A),
+          backgroundColor: const Color(0xFF0D573B),
           foregroundColor: Colors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -2169,18 +2158,18 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
       // Retrieving in progress
       return OutlinedButton.icon(
         onPressed: null,
-        icon: const Icon(Icons.schedule, size: 14, color: Color(0xFF00513A)),
+        icon: const Icon(Icons.schedule, size: 14, color: Color(0xFF0D573B)),
         label: const Text(
           'Runner Dispatched',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF00513A),
+            color: Color(0xFF0D573B),
           ),
         ),
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: Color(0xFFAFEDD4)),
-          backgroundColor: const Color(0xFFEBF6EF),
+          side: const BorderSide(color: Color(0xFFD2F2E3)),
+          backgroundColor: const Color(0xFFF0F4F1),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
@@ -2199,7 +2188,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         color: Colors.white,
         border: Border(
           top: BorderSide(
-            color: const Color(0xFFBEC9C2).withAlpha(128),
+            color: const Color(0xFFBDCAC3).withAlpha(128),
             width: 1,
           ),
         ),
@@ -2228,7 +2217,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 6),
               decoration: BoxDecoration(
                 color: _activeNavIndex == 0
-                    ? const Color(0xFFAFEDD4)
+                    ? const Color(0xFFD2F2E3)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -2244,8 +2233,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                           ? FontWeight.w700
                           : FontWeight.w500,
                       color: _activeNavIndex == 0
-                          ? const Color(0xFF00513A)
-                          : const Color(0xFF6F7A73),
+                          ? const Color(0xFF0D573B)
+                          : const Color(0xFF5D7066),
                     ),
                   ),
                 ],
@@ -2283,7 +2272,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 6),
               decoration: BoxDecoration(
                 color: _activeNavIndex == 1
-                    ? const Color(0xFFAFEDD4)
+                    ? const Color(0xFFD2F2E3)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -2293,8 +2282,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                     Icons.history,
                     size: 18,
                     color: _activeNavIndex == 1
-                        ? const Color(0xFF00513A)
-                        : const Color(0xFF6F7A73),
+                        ? const Color(0xFF0D573B)
+                        : const Color(0xFF5D7066),
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -2305,8 +2294,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                           ? FontWeight.w700
                           : FontWeight.w500,
                       color: _activeNavIndex == 1
-                          ? const Color(0xFF00513A)
-                          : const Color(0xFF6F7A73),
+                          ? const Color(0xFF0D573B)
+                          : const Color(0xFF5D7066),
                     ),
                   ),
                 ],

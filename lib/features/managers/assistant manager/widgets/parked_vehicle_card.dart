@@ -176,7 +176,7 @@ class ParkedVehicleCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
               ),
@@ -210,7 +210,7 @@ class ParkedVehicleCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF6F7A73),
+              color: Color(0xFF5D7066),
             ),
           ),
 

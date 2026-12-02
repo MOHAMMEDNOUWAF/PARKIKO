@@ -122,7 +122,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                       decoration: BoxDecoration(
                         color: item.isPaid
-                            ? const Color(0xFFAFEDD4)
+                            ? const Color(0xFFD2F2E3)
                             : const Color(0xFFFEF3C7),
                         borderRadius: BorderRadius.circular(6),
                         border: item.isPaid
@@ -138,7 +138,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                                 : Icons.pending_outlined,
                             size: 11,
                             color: item.isPaid
-                                ? const Color(0xFF00513A)
+                                ? const Color(0xFF0D573B)
                                 : const Color(0xFFB45309),
                           ),
                           const SizedBox(width: 3),
@@ -148,7 +148,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               color: item.isPaid
-                                  ? const Color(0xFF00513A)
+                                  ? const Color(0xFF0D573B)
                                   : const Color(0xFF78350F),
                             ),
                           ),
@@ -200,14 +200,14 @@ class UrgentRetrievalCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE5F1EA),
+                  color: const Color(0xFFE6ECE8),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
@@ -216,7 +216,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                     fontFamily: 'monospace',
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
               ),
@@ -233,7 +233,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF6F7A73),
+                  color: Color(0xFF5D7066),
                 ),
               ),
               Text(
@@ -241,7 +241,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
             ],
@@ -262,7 +262,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                       ),
                     ),
                     Text(
@@ -270,7 +270,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],
@@ -286,7 +286,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00513A),
+                      backgroundColor: const Color(0xFF0D573B),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                       shape: RoundedRectangleBorder(
@@ -310,7 +310,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                       ),
                     ),
                     Text(
@@ -318,7 +318,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],
@@ -331,7 +331,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFFBEC9C2).withAlpha(120),
+                      color: const Color(0xFFBDCAC3).withAlpha(120),
                     ),
                   ),
                   child: Row(
@@ -343,13 +343,13 @@ class UrgentRetrievalCard extends StatelessWidget {
                           vertical: 10,
                         ),
                         decoration: const BoxDecoration(
-                          color: Color(0xFFE5F1EA),
+                          color: Color(0xFFE6ECE8),
                           borderRadius: BorderRadius.horizontal(
                             left: Radius.circular(11),
                           ),
                           border: Border(
                             right: BorderSide(
-                              color: Color(0xFFBEC9C2),
+                              color: Color(0xFFBDCAC3),
                               width: 0.8,
                             ),
                           ),
@@ -359,7 +359,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF3F4944),
+                            color: Color(0xFF083B28),
                           ),
                         ),
                       ),
@@ -376,14 +376,14 @@ class UrgentRetrievalCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF141E1A),
+                            color: Color(0xFF052418),
                           ),
                           decoration: InputDecoration(
                             hintText: item.runnerPlaceholder,
                             hintStyle: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFFBEC9C2),
+                              color: Color(0xFFBDCAC3),
                             ),
                             counterText: '',
                             contentPadding: const EdgeInsets.symmetric(horizontal: 10),
@@ -398,7 +398,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                       if (item.runnerController.text.isNotEmpty)
                         IconButton(
                           icon: const Icon(Icons.close, size: 16),
-                          color: const Color(0xFF6F7A73),
+                          color: const Color(0xFF5D7066),
                           onPressed: onClearRunner,
                         ),
                     ],
@@ -414,7 +414,7 @@ class UrgentRetrievalCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF6F7A73),
+                          color: Color(0xFF5D7066),
                         ),
                       ),
                       const SizedBox(width: 6),
@@ -437,8 +437,8 @@ class UrgentRetrievalCard extends StatelessWidget {
                                     ),
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? const Color(0xFFAFEDD4)
-                                          : const Color(0xFFDFEBE4),
+                                          ? const Color(0xFFD2F2E3)
+                                          : const Color(0xFFDCE4DF),
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Text(
@@ -449,8 +449,8 @@ class UrgentRetrievalCard extends StatelessWidget {
                                             ? FontWeight.w800
                                             : FontWeight.w600,
                                         color: isSelected
-                                            ? const Color(0xFF00513A)
-                                            : const Color(0xFF141E1A),
+                                            ? const Color(0xFF0D573B)
+                                            : const Color(0xFF052418),
                                       ),
                                     ),
                                   ),
@@ -498,11 +498,11 @@ class _DispatchButton extends StatelessWidget {
         onPressed: isEnabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
           backgroundColor: isEnabled
-              ? const Color(0xFF00513A)
-              : const Color(0xFFE5F1EA),
-          foregroundColor: isEnabled ? Colors.white : const Color(0xFF6F7A73),
-          disabledBackgroundColor: const Color(0xFFE5F1EA),
-          disabledForegroundColor: const Color(0xFF6F7A73),
+              ? const Color(0xFF0D573B)
+              : const Color(0xFFE6ECE8),
+          foregroundColor: isEnabled ? Colors.white : const Color(0xFF5D7066),
+          disabledBackgroundColor: const Color(0xFFE6ECE8),
+          disabledForegroundColor: const Color(0xFF5D7066),
           elevation: isEnabled ? 1 : 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -514,7 +514,7 @@ class _DispatchButton extends StatelessWidget {
             Icon(
               Icons.send_rounded,
               size: 16,
-              color: isEnabled ? Colors.white : const Color(0xFF6F7A73),
+              color: isEnabled ? Colors.white : const Color(0xFF5D7066),
             ),
             const SizedBox(width: 6),
             Text(
@@ -524,7 +524,7 @@ class _DispatchButton extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
-                color: isEnabled ? Colors.white : const Color(0xFF6F7A73),
+                color: isEnabled ? Colors.white : const Color(0xFF5D7066),
               ),
             ),
           ],

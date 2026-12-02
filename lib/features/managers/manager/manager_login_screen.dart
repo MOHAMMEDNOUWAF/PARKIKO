@@ -101,7 +101,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
           SnackBar(
             content: Row(
               children: [
-                const Icon(Icons.check_circle, color: Color(0xFFAFEDD4), size: 18),
+                const Icon(Icons.check_circle, color: Color(0xFFD2F2E3), size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text('Welcome, ${matchedManager.name}! Deck Manager Duty Active.'),
@@ -109,7 +109,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
               ],
             ),
             behavior: SnackBarBehavior.floating,
-            backgroundColor: const Color(0xFF00513A),
+            backgroundColor: const Color(0xFF0D573B),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             duration: const Duration(seconds: 2),
           ),
@@ -138,7 +138,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF1FCF5),
+      backgroundColor: const Color(0xFFF4F8F5),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -159,7 +159,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(120), width: 1.5),
+                          border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(120), width: 1.5),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withAlpha(10),
@@ -183,7 +183,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                         letterSpacing: -0.3,
                       ),
                     ),
@@ -194,7 +194,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF6F7A73),
+                        color: Color(0xFF5D7066),
                       ),
                     ),
                     const SizedBox(height: 28),
@@ -204,7 +204,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(153)),
+                        border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(153)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withAlpha(8),
@@ -252,7 +252,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -262,22 +262,22 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                             decoration: InputDecoration(
                               hintText: 'e.g. MGR-101 or Staff ID',
-                              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF6F7A73)),
-                              prefixIcon: const Icon(Icons.badge_outlined, size: 20, color: Color(0xFF00513A)),
+                              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF5D7066)),
+                              prefixIcon: const Icon(Icons.badge_outlined, size: 20, color: Color(0xFF0D573B)),
                               filled: true,
-                              fillColor: const Color(0xFFF1FCF5),
+                              fillColor: const Color(0xFFF4F8F5),
                               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+                                borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+                                borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFF00513A), width: 1.5),
+                                borderSide: const BorderSide(color: Color(0xFF0D573B), width: 1.5),
                               ),
                             ),
                             validator: (val) {
@@ -295,7 +295,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -307,12 +307,12 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                             decoration: InputDecoration(
                               hintText: 'Enter 4-digit PIN or password',
-                              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF6F7A73)),
-                              prefixIcon: const Icon(Icons.lock_outline, size: 20, color: Color(0xFF00513A)),
+                              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF5D7066)),
+                              prefixIcon: const Icon(Icons.lock_outline, size: 20, color: Color(0xFF0D573B)),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                                  color: const Color(0xFF6F7A73),
+                                  color: const Color(0xFF5D7066),
                                   size: 20,
                                 ),
                                 onPressed: () {
@@ -322,19 +322,19 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                                 },
                               ),
                               filled: true,
-                              fillColor: const Color(0xFFF1FCF5),
+                              fillColor: const Color(0xFFF4F8F5),
                               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+                                borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+                                borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFF00513A), width: 1.5),
+                                borderSide: const BorderSide(color: Color(0xFF0D573B), width: 1.5),
                               ),
                             ),
                             validator: (val) {
@@ -357,7 +357,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                                     height: 24,
                                     child: Checkbox(
                                       value: _rememberMe,
-                                      activeColor: const Color(0xFF00513A),
+                                      activeColor: const Color(0xFF0D573B),
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                                       onChanged: (v) => setState(() => _rememberMe = v ?? true),
                                     ),
@@ -367,7 +367,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                                     'Keep me logged in',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF3F4944),
+                                      color: Color(0xFF083B28),
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -381,7 +381,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                           ElevatedButton(
                             onPressed: _isLoading ? null : _handleLogin,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF00513A),
+                              backgroundColor: const Color(0xFF0D573B),
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -417,7 +417,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF6F7A73),
+                          color: Color(0xFF5D7066),
                         ),
                       ),
                     ),

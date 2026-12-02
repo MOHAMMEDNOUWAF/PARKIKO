@@ -23,26 +23,26 @@ class ParkikoAdminApp extends StatelessWidget {
         fontFamily: 'Inter',
         colorScheme: const ColorScheme(
           brightness: Brightness.light,
-          primary: Color(0xFF00513A),
+          primary: Color(0xFF0D573B),
           onPrimary: Colors.white,
-          primaryContainer: Color(0xFF0F6B4F),
-          onPrimaryContainer: Color(0xFF97E8C5),
-          secondary: Color(0xFF2D6955),
+          primaryContainer: Color(0xFF167A53),
+          onPrimaryContainer: Color(0xFF2EB87B),
+          secondary: Color(0xFF19875A),
           onSecondary: Colors.white,
-          secondaryContainer: Color(0xFFAFEDD4),
-          onSecondaryContainer: Color(0xFF326D59),
-          surface: Color(0xFFF1FCF5),
-          onSurface: Color(0xFF141E1A),
+          secondaryContainer: Color(0xFFD2F2E3),
+          onSecondaryContainer: Color(0xFF083B28),
+          surface: Color(0xFFF4F8F5),
+          onSurface: Color(0xFF052418),
           surfaceContainerLowest: Colors.white,
-          surfaceContainerLow: Color(0xFFEBF6EF),
-          surfaceContainer: Color(0xFFE5F1EA),
-          surfaceContainerHigh: Color(0xFFDFEBE4),
+          surfaceContainerLow: Color(0xFFF0F4F1),
+          surfaceContainer: Color(0xFFE6ECE8),
+          surfaceContainerHigh: Color(0xFFDCE4DF),
           error: Color(0xFFBA1A1A),
           onError: Colors.white,
-          outline: Color(0xFF6F7A73),
-          outlineVariant: Color(0xFFBEC9C2),
+          outline: Color(0xFF5D7066),
+          outlineVariant: Color(0xFFBDCAC3),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF1FCF5),
+        scaffoldBackgroundColor: const Color(0xFFF4F8F5),
       ),
       home: const AddNewSiteScreen(),
     );
@@ -104,13 +104,13 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
       SnackBar(
         content: const Row(
           children: [
-            Icon(Icons.check_circle, color: Color(0xFFAFEDD4), size: 18),
+            Icon(Icons.check_circle, color: Color(0xFFD2F2E3), size: 18),
             SizedBox(width: 8),
             Text('GPS Location detected and populated!'),
           ],
         ),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF00513A),
+        backgroundColor: const Color(0xFF0D573B),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         duration: const Duration(seconds: 2),
       ),
@@ -145,7 +145,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Site "$siteName" configured and deployed!'),
-          backgroundColor: const Color(0xFF00513A),
+          backgroundColor: const Color(0xFF0D573B),
         ),
       );
 
@@ -167,7 +167,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF141E1A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF052418)),
           onPressed: () => Navigator.maybePop(context),
           tooltip: 'Back',
         ),
@@ -179,7 +179,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF141E1A),
+                color: Color(0xFF052418),
                 letterSpacing: -0.2,
               ),
             ),
@@ -189,7 +189,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF6F7A73),
+                color: Color(0xFF5D7066),
               ),
             ),
           ],
@@ -200,7 +200,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
           ),
           const SizedBox(width: 4),
           IconButton(
-            icon: const Icon(Icons.help_outline, color: Color(0xFF6F7A73)),
+            icon: const Icon(Icons.help_outline, color: Color(0xFF5D7066)),
             onPressed: () {
               showDialog(
                 context: context,
@@ -287,14 +287,14 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
         children: [
           const Row(
             children: [
-              Icon(Icons.apartment, size: 20, color: Color(0xFF00513A)),
+              Icon(Icons.apartment, size: 20, color: Color(0xFF0D573B)),
               SizedBox(width: 8),
               Text(
                 'Property & Site Details',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
             ],
@@ -309,7 +309,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
               Text(' *', style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold)),
@@ -320,7 +320,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
             key: const Key('input_site_name'),
             controller: _siteNameController,
             textCapitalization: TextCapitalization.words,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF141E1A)),
+            style: const TextStyle(fontSize: 14, color: Color(0xFF052418)),
             decoration: _inputDecoration(
               hintText: 'e.g., Grand Hyatt & Convention, Aerocity T2',
             ),
@@ -344,7 +344,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF141E1A),
+                      color: Color(0xFF052418),
                     ),
                   ),
                   Text(' *', style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold)),
@@ -364,13 +364,13 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                               height: 14,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00513A)),
+                                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF0D573B)),
                               ),
                             )
                           : const Icon(
                               Icons.my_location,
                               size: 15,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                             ),
                       const SizedBox(width: 4),
                       const Text(
@@ -378,7 +378,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                         ),
                       ),
                     ],
@@ -392,7 +392,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
             key: const Key('input_address'),
             controller: _addressController,
             maxLines: 3,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF141E1A), height: 1.3),
+            style: const TextStyle(fontSize: 14, color: Color(0xFF052418), height: 1.3),
             decoration: _inputDecoration(
               hintText: 'e.g., Gate 4, Asset 1, Hospitality District, New Delhi',
             ),
@@ -431,14 +431,14 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
         children: [
           const Row(
             children: [
-              Icon(Icons.payments_outlined, size: 20, color: Color(0xFF00513A)),
+              Icon(Icons.payments_outlined, size: 20, color: Color(0xFF0D573B)),
               SizedBox(width: 8),
               Text(
                 'Valet Rates & Billing Defaults',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
             ],
@@ -460,7 +460,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF141E1A),
+                            color: Color(0xFF052418),
                           ),
                         ),
                         Text(' *', style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold)),
@@ -472,7 +472,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                       controller: _baseFeeController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF141E1A)),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF052418)),
                       decoration: _currencyInputDecoration(prefix: '₹ '),
                       validator: (val) {
                         if (val == null || val.trim().isEmpty) return 'Required';
@@ -494,7 +494,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -503,7 +503,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                       controller: _vipFeeController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF141E1A)),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF052418)),
                       decoration: _currencyInputDecoration(prefix: '₹ '),
                     ),
                   ],
@@ -519,14 +519,14 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF141E1A),
+              color: Color(0xFF052418),
             ),
           ),
           const SizedBox(height: 6),
           TextFormField(
             key: const Key('input_retention_fee'),
             controller: _retentionFeeController,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF141E1A)),
+            style: const TextStyle(fontSize: 14, color: Color(0xFF052418)),
             decoration: _inputDecoration(
               hintText: '₹ e.g., 500 per night',
             ),
@@ -563,7 +563,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
               onPressed: () => Navigator.maybePop(context),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                side: const BorderSide(color: Color(0xFFBEC9C2)),
+                side: const BorderSide(color: Color(0xFFBDCAC3)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -574,7 +574,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF141E1A),
+                  color: Color(0xFF052418),
                 ),
               ),
             ),
@@ -593,7 +593,7 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00513A),
+                backgroundColor: const Color(0xFF0D573B),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 elevation: 0,
@@ -611,21 +611,21 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
   InputDecoration _inputDecoration({required String hintText}) {
     return InputDecoration(
       hintText: hintText,
-      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF6F7A73)),
+      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF5D7066)),
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+        borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+        borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF00513A), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xFF0D573B), width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
@@ -641,21 +641,21 @@ class _AddNewSiteScreenState extends State<AddNewSiteScreen> {
   InputDecoration _currencyInputDecoration({required String prefix}) {
     return InputDecoration(
       prefixText: prefix,
-      prefixStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF141E1A)),
+      prefixStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF052418)),
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+        borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFBEC9C2)),
+        borderSide: const BorderSide(color: Color(0xFFBDCAC3)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF00513A), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xFF0D573B), width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),

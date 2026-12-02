@@ -2,169 +2,338 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions
+    // =========================================================================
+    // Core Auth, Role, Organization & Location Helpers
+    // =========================================================================
+
     function isAuthenticated() {
       return request.auth != null;
+    }
+
+    function hasUserDoc() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
     }
 
     function getUserData() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
-    function isRole(role) {
-      return isAuthenticated() && (
-        request.auth.token.role == role ||
-        getUserData().role == role
+    function userRole() {
+      return ('role' in request.auth.token)
+        ? request.auth.token.role
+        : (hasUserDoc() ? getUserData().get('role', '') : '');
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && userRole() == 'SUPER_ADMIN';
+    }
+
+    function isActive() {
+      return isSuperAdmin() || (
+        hasUserDoc() &&
+        getUserData().get('status', '') == 'ACTIVE'
       );
     }
 
     function isAdmin() {
-      return isRole('ADMIN') || isRole('SUPER_ADMIN');
+      return isActive() && userRole() in ['ADMIN', 'SUPER_ADMIN'];
     }
 
     function isManager() {
-      return isRole('MANAGER') || isAdmin();
+      return isActive() && (
+        userRole() in ['MANAGER', 'MGR'] ||
+        isAdmin()
+      );
+    }
+
+    function isAssistantManager() {
+      return isActive() && userRole() in [
+        'ASSISTANT_MANAGER',
+        'ASSISTANT MANAGER',
+        'ASST_MGR',
+        'ASST. MGR'
+      ];
+    }
+
+    function isSupervisor() {
+      return isManager() || isAssistantManager();
     }
 
     function isValet() {
-      return isRole('VALET') || isRole('DRIVER');
+      return isActive() && userRole() in ['VALET', 'DRIVER', 'STAFF'];
     }
 
-    function isAssignedLocation(locationId) {
-      return isAdmin() || (
-        locationId in getUserData().locationIds ||
-        getUserData().assignedSite == locationId ||
-        getUserData().locationId == locationId
+    function isStaff() {
+      return isSupervisor() || isValet();
+    }
+
+    // Multi-tenant organization isolation
+    function isSameOrg(orgId) {
+      return isSuperAdmin() || (
+        isActive() &&
+        orgId is string &&
+        orgId.size() > 0 &&
+        getUserData().get('organizationId', '') == orgId
       );
     }
 
-    // Users collection - profile & authorization
+    function orgUnchanged() {
+      return request.resource.data.get('organizationId', '') ==
+        resource.data.get('organizationId', '');
+    }
+
+    // Safe location assignment check using fields present on users/{uid}
+    function isAssignedLocation(locationId) {
+      return isSupervisor() || (
+        hasUserDoc() &&
+        locationId is string &&
+        locationId.size() > 0 && (
+          locationId in getUserData().get('locationIds', []) ||
+          getUserData().get('assignedSite', '') == locationId ||
+          getUserData().get('locationId', '') == locationId
+        )
+      );
+    }
+
+    // =========================================================================
+    // Users & Identity Resolution
+    // =========================================================================
+
+    // Users collection - profile & RBAC source of truth
     match /users/{userId} {
-      allow read: if isAuthenticated();
-      // Only admins can modify staff user profiles
-      allow write: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow read: if isActive() && (
+        request.auth.uid == userId ||
+        (isSupervisor() && isSameOrg(resource.data.get('organizationId', '')))
+      );
+
+      allow create: if isAdmin() &&
+        isSameOrg(request.resource.data.get('organizationId', ''));
+
+      // Users may only update non-privileged fields on their own profile;
+      // role, status, org, and location assignments are strictly admin-controlled.
+      allow update: if (
+        isAdmin() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        isSameOrg(request.resource.data.get('organizationId', ''))
+      ) || (
+        isActive() &&
+        request.auth.uid == userId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role',
+          'status',
+          'organizationId',
+          'locationIds',
+          'assignedSite',
+          'locationId',
+          'uid'
+        ])
+      );
+
+      allow delete: if isAdmin() &&
+        isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // User ID mapping collection - identity resolution during authentication
+    // User ID mapping collection - pre-auth single-document lookup only (no list dump)
     match /user_mappings/{mappingId} {
-      allow read: if true; // Needed for pre-auth user ID lookup
-      allow write: if isAdmin();
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
     }
 
-    // Organizations collection
+    // =========================================================================
+    // Organizations, Sites & Staff Roster
+    // =========================================================================
+
     match /organizations/{orgId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow read: if isActive() && isSameOrg(orgId);
+      allow create: if isSuperAdmin();
+      allow update: if isAdmin() && isSameOrg(orgId);
+      allow delete: if isSuperAdmin();
     }
 
-    // Locations / Sites collection
     match /locations/{locationId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isAdmin() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isAdmin() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
     match /sites/{siteId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isAdmin() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isAdmin() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // Staff roster collection
     match /staff/{staffId} {
-      allow read: if isAuthenticated();
-      allow write: if isManager();
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isManager() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isManager() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // Valet tickets collection - operations sync & lifecycle
+    // =========================================================================
+    // Valet Operations: Tickets, Intakes, Assignments, Conditions & Keys
+    // =========================================================================
+
     match /tickets/{ticketId} {
-      // Valet can only read tickets in their assigned location
-      allow read: if isAuthenticated() && (
-        isManager() ||
-        isAssignedLocation(resource.data.locationId) ||
-        resource.data.assignedValetId == request.auth.uid
-      );
+      allow read: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) && (
+          isSupervisor() ||
+          isAssignedLocation(resource.data.get('locationId', '')) ||
+          resource.data.get('assignedValetId', '') == request.auth.uid ||
+          resource.data.get('retrievalValetId', '') == request.auth.uid
+        );
 
-      // Valet can create tickets during vehicle intake
-      allow create: if isAuthenticated() && (
-        isManager() ||
-        (isValet() && isAssignedLocation(request.resource.data.locationId))
-      );
+      allow create: if isStaff() &&
+        isSameOrg(request.resource.data.get('organizationId', '')) && (
+          isSupervisor() ||
+          (isValet() && isAssignedLocation(request.resource.data.get('locationId', '')))
+        );
 
-      // Valet can update ticket during lifecycle transitions
-      allow update: if isAuthenticated() && (
-        isManager() ||
-        (
-          isValet() &&
-          isAssignedLocation(resource.data.locationId) &&
-          // Cannot tamper with core ticket identities
-          request.resource.data.ticketNumber == resource.data.ticketNumber &&
-          request.resource.data.organizationId == resource.data.organizationId
-        )
-      );
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged() && (
+          isSupervisor() ||
+          (
+            isValet() &&
+            isAssignedLocation(resource.data.get('locationId', '')) &&
+            request.resource.data.get('ticketNumber', '') == resource.data.get('ticketNumber', '')
+          )
+        );
 
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // Attendance collection - shift tracking
-    match /attendance/{attendanceId} {
-      // Valet can read their own attendance records; manager can read all for location
-      allow read: if isAuthenticated() && (
-        isManager() ||
-        resource.data.valetId == request.auth.uid ||
-        resource.data.userId == request.auth.uid
-      );
-
-      // Valet can only create attendance for their own ID
-      allow create: if isAuthenticated() && (
-        isManager() ||
-        request.resource.data.valetId == request.auth.uid ||
-        request.resource.data.userId == request.auth.uid
-      );
-
-      // Valet can update their own check-out time
-      allow update: if isAuthenticated() && (
-        isManager() ||
-        resource.data.valetId == request.auth.uid ||
-        resource.data.userId == request.auth.uid
-      );
-
-      allow delete: if isAdmin();
+    match /valet_intakes/{intakeId} {
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isStaff() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isManager() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // Vehicle condition inspection records
+    match /valet_assignments/{assignmentId} {
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+
+      allow create: if isStaff() &&
+        isSameOrg(request.resource.data.get('organizationId', '')) && (
+          isSupervisor() ||
+          (isValet() && request.resource.data.get('valetId', '') == request.auth.uid)
+        );
+
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged() && (
+          isSupervisor() ||
+          (isValet() && resource.data.get('valetId', '') == request.auth.uid)
+        );
+
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
+    }
+
     match /vehicle_conditions/{conditionId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update: if isManager();
-      allow delete: if isAdmin();
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isStaff() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // Key management records
     match /key_records/{recordId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated() && (
-        isManager() || isValet()
-      );
-      allow delete: if isAdmin();
+      allow read: if isStaff() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isStaff() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
     }
 
-    // Ticket audit trail - immutable append-only events
-    match /ticketEvents/{eventId} {
-      allow read: if isAuthenticated();
-      // Append-only: anyone authenticated can record an operational audit entry
-      allow create: if isAuthenticated();
-      // No updates or deletions allowed on audit logs
+    // =========================================================================
+    // Attendance, Payments, Notifications & Immutable Audit Logs
+    // =========================================================================
+
+    match /attendance/{attendanceId} {
+      allow read: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) && (
+          isSupervisor() ||
+          resource.data.get('valetId', '') == request.auth.uid ||
+          resource.data.get('userId', '') == request.auth.uid
+        );
+
+      allow create: if isStaff() &&
+        isSameOrg(request.resource.data.get('organizationId', '')) && (
+          isSupervisor() ||
+          request.resource.data.get('valetId', '') == request.auth.uid ||
+          request.resource.data.get('userId', '') == request.auth.uid
+        );
+
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged() && (
+          isSupervisor() ||
+          resource.data.get('valetId', '') == request.auth.uid ||
+          resource.data.get('userId', '') == request.auth.uid
+        );
+
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
+    }
+
+    match /payments/{paymentId} {
+      // Restricted to ADMIN, MANAGER, and ASSISTANT_MANAGER (no valet read access)
+      allow read: if isSupervisor() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isManager() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update: if isManager() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged();
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) && (
+          isSupervisor() ||
+          resource.data.get('recipientUserId', '') == request.auth.uid ||
+          resource.data.get('userId', '') == request.auth.uid
+        );
+
+      allow create: if isStaff() && isSameOrg(request.resource.data.get('organizationId', ''));
+
+      // Users may only mark their own notifications as read
+      allow update: if isStaff() &&
+        isSameOrg(resource.data.get('organizationId', '')) &&
+        orgUnchanged() && (
+          isSupervisor() ||
+          resource.data.get('recipientUserId', '') == request.auth.uid ||
+          resource.data.get('userId', '') == request.auth.uid
+        ) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'readAt']);
+
+      allow delete: if isAdmin() && isSameOrg(resource.data.get('organizationId', ''));
+    }
+
+    // Immutable append-only audit trails
+    match /audit_logs/{eventId} {
+      allow read: if isSupervisor() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isStaff() && isSameOrg(request.resource.data.get('organizationId', ''));
       allow update, delete: if false;
     }
 
-    // Payments collection
-    match /payments/{paymentId} {
-      allow read: if isAuthenticated();
-      allow write: if isManager();
+    match /ticketEvents/{eventId} {
+      allow read: if isSupervisor() && isSameOrg(resource.data.get('organizationId', ''));
+      allow create: if isStaff() && isSameOrg(request.resource.data.get('organizationId', ''));
+      allow update, delete: if false;
     }
 
-    // Fallback rule for administrative access
-    match /{document=**} {
-      allow read, write: if isAdmin();
-    }
+    // Default deny: no wildcard catch-all rule. Any unmatched path is denied.
   }
 }

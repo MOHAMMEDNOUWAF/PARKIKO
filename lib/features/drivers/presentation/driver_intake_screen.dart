@@ -188,21 +188,21 @@ class DriverIntakeScreen extends StatefulWidget {
 class _DriverIntakeScreenState extends State<DriverIntakeScreen>
     with SingleTickerProviderStateMixin {
   // Theme Palette strictly matching HTML specification
-  static const Color kBackground = Color(0xFFF1FCF5);
-  static const Color kSurface = Color(0xFFF1FCF5);
+  static const Color kBackground = Color(0xFFF4F8F5);
+  static const Color kSurface = Color(0xFFF4F8F5);
   static const Color kSurfaceContainerLowest = Color(0xFFFFFFFF);
-  static const Color kSurfaceContainerLow = Color(0xFFEBF6EF);
-  static const Color kSurfaceContainerHighest = Color(0xFFDAE5DE);
-  static const Color kPrimary = Color(0xFF00513A);
+  static const Color kSurfaceContainerLow = Color(0xFFF0F4F1);
+  static const Color kSurfaceContainerHighest = Color(0xFFD2DCD6);
+  static const Color kPrimary = Color(0xFF0D573B);
   static const Color kOnPrimary = Color(0xFFFFFFFF);
-  static const Color kSecondary = Color(0xFF2D6955);
-  static const Color kSecondaryContainer = Color(0xFFAFEDD4);
-  static const Color kOnSecondaryContainer = Color(0xFF326D59);
-  static const Color kTertiaryContainer = Color(0xFF006D2D);
-  static const Color kOnSurface = Color(0xFF141E1A);
-  static const Color kOnSurfaceVariant = Color(0xFF3F4944);
-  static const Color kOutline = Color(0xFF6F7A73);
-  static const Color kOutlineVariant = Color(0xFFBEC9C2);
+  static const Color kSecondary = Color(0xFF19875A);
+  static const Color kSecondaryContainer = Color(0xFFD2F2E3);
+  static const Color kOnSecondaryContainer = Color(0xFF083B28);
+  static const Color kTertiaryContainer = Color(0xFF073322);
+  static const Color kOnSurface = Color(0xFF052418);
+  static const Color kOnSurfaceVariant = Color(0xFF083B28);
+  static const Color kOutline = Color(0xFF5D7066);
+  static const Color kOutlineVariant = Color(0xFFBDCAC3);
   static const Color kError = Color(0xFFBA1A1A);
   static const Color kErrorContainer = Color(0xFFFFDAD6);
   static const Color kEmerald500 = Color(0xFF10B981);
@@ -871,11 +871,11 @@ class _DriverIntakeScreenState extends State<DriverIntakeScreen>
           margin: const EdgeInsets.only(bottom: 14),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFF00513A),
+            color: const Color(0xFF0D573B),
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF00513A).withOpacity(0.2),
+                color: const Color(0xFF0D573B).withOpacity(0.2),
                 blurRadius: 8,
                 offset: const Offset(0, 3),
               ),
@@ -903,7 +903,7 @@ class _DriverIntakeScreenState extends State<DriverIntakeScreen>
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFFAFEDD4),
+                        color: const Color(0xFFD2F2E3),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -928,8 +928,8 @@ class _DriverIntakeScreenState extends State<DriverIntakeScreen>
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFAFEDD4),
-                  foregroundColor: const Color(0xFF00513A),
+                  backgroundColor: const Color(0xFFD2F2E3),
+                  foregroundColor: const Color(0xFF0D573B),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),

@@ -27,26 +27,26 @@ class ParkikoManagerHistoryApp extends StatelessWidget {
         fontFamily: 'Inter',
         colorScheme: const ColorScheme(
           brightness: Brightness.light,
-          primary: Color(0xFF00513A),
+          primary: Color(0xFF0D573B),
           onPrimary: Colors.white,
-          primaryContainer: Color(0xFF0F6B4F),
-          onPrimaryContainer: Color(0xFF97E8C5),
-          secondary: Color(0xFF2D6955),
+          primaryContainer: Color(0xFF167A53),
+          onPrimaryContainer: Color(0xFF2EB87B),
+          secondary: Color(0xFF19875A),
           onSecondary: Colors.white,
-          secondaryContainer: Color(0xFFAFEDD4),
-          onSecondaryContainer: Color(0xFF326D59),
-          surface: Color(0xFFF1FCF5),
-          onSurface: Color(0xFF141E1A),
+          secondaryContainer: Color(0xFFD2F2E3),
+          onSecondaryContainer: Color(0xFF083B28),
+          surface: Color(0xFFF4F8F5),
+          onSurface: Color(0xFF052418),
           surfaceContainerLowest: Colors.white,
-          surfaceContainerLow: Color(0xFFEBF6EF),
-          surfaceContainer: Color(0xFFE5F1EA),
-          surfaceContainerHigh: Color(0xFFDFEBE4),
+          surfaceContainerLow: Color(0xFFF0F4F1),
+          surfaceContainer: Color(0xFFE6ECE8),
+          surfaceContainerHigh: Color(0xFFDCE4DF),
           error: Color(0xFFBA1A1A),
           onError: Colors.white,
-          outline: Color(0xFF6F7A73),
-          outlineVariant: Color(0xFFBEC9C2),
+          outline: Color(0xFF5D7066),
+          outlineVariant: Color(0xFFBDCAC3),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF1FCF5),
+        scaffoldBackgroundColor: const Color(0xFFF4F8F5),
       ),
       home: const ManagerHistoryScreen(),
     );
@@ -115,27 +115,57 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
   @override
   void initState() {
     super.initState();
-    _syncCompletedFromDriverService();
-    DriverService.instance.addListener(_syncCompletedFromDriverService);
+    _syncCompletedFromDriverService(useSetState: false);
+    DriverService.instance.addListener(_onDriverServiceChanged);
   }
 
   @override
   void dispose() {
-    DriverService.instance.removeListener(_syncCompletedFromDriverService);
+    DriverService.instance.removeListener(_onDriverServiceChanged);
     _searchController.dispose();
     super.dispose();
   }
 
+  void _onDriverServiceChanged() {
+    _syncCompletedFromDriverService(useSetState: true);
+  }
+
+  String _formatTimeIst(DateTime dt) {
+    return '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')} IST';
+  }
+
+  String _formatDuration(DateTime start, DateTime end) {
+    final diff = end.isAfter(start) ? end.difference(start) : Duration.zero;
+    final totalMinutes = diff.inMinutes;
+    if (totalMinutes < 1) return '< 1m';
+    final hours = totalMinutes ~/ 60;
+    final minutes = totalMinutes % 60;
+    if (hours == 0) return '${minutes}m';
+    return '${hours}h ${minutes}m';
+  }
+
   /// Appends any completed driver intakes to the audit history
-  void _syncCompletedFromDriverService() {
+  void _syncCompletedFromDriverService({bool useSetState = true}) {
     if (!mounted) return;
     final driverIntakes = DriverService.instance.intakes;
+    final newRecords = <CompletedValetRecord>[];
+
     for (final VehicleIntakeModel intake in driverIntakes) {
       if (intake.status == 'completed' || intake.status == 'retrieved') {
         final alreadyPresent = _completedRecords.any((r) => r.ticketId == intake.id);
         if (!alreadyPresent) {
-          _completedRecords.insert(
-            0,
+          final resolvedPaymentMode = intake.paymentMode.trim().isNotEmpty
+              ? intake.paymentMode.trim().toLowerCase()
+              : (intake.paymentStatus == 'paid_cash' ? 'cash' : 'online');
+          final resolvedTariff =
+              (intake.paymentAmount != null && intake.paymentAmount! > 0)
+                  ? intake.paymentAmount!
+                  : _getTariffForSite(intake.siteName);
+          final endTime = intake.retrievalRequestedAt ?? intake.paidAt ?? DateTime.now();
+          final cleanId = intake.id.replaceAll('#', '').trim();
+          final txPrefix = resolvedPaymentMode == 'cash' ? 'CASH' : 'UPI';
+
+          newRecords.add(
             CompletedValetRecord(
               ticketId: intake.id,
               vehicleName: intake.vehicleModel.isNotEmpty ? intake.vehicleModel : 'Valet Vehicle',
@@ -144,17 +174,33 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
               customerPhone: intake.customerPhone.isNotEmpty ? intake.customerPhone : '+91 98000 00000',
               driverName: intake.driverName.isNotEmpty ? intake.driverName : 'Valet Driver',
               driverStaffId: intake.driverId.isNotEmpty ? intake.driverId : 'DRV-01',
-              tariffAmount: _getTariffForSite(intake.siteName),
-              paymentMode: 'online',
-              intakeTime: '${intake.createdAt.hour.toString().padLeft(2, '0')}:${intake.createdAt.minute.toString().padLeft(2, '0')} IST',
-              retrievalTime: 'Just now',
-              duration: '1h 15m',
-              bayLocation: 'Deck B1 • Delivery Bay',
-              transactionRef: 'UPI-VAL-${intake.id.hashCode.abs()}',
+              tariffAmount: resolvedTariff,
+              paymentMode: resolvedPaymentMode,
+              intakeTime: _formatTimeIst(intake.createdAt),
+              retrievalTime: _formatTimeIst(endTime),
+              duration: _formatDuration(intake.createdAt, endTime),
+              bayLocation: intake.siteName.isNotEmpty ? intake.siteName : 'Deck B1 • Delivery Bay',
+              transactionRef: '$txPrefix-${cleanId.isNotEmpty ? cleanId : intake.id.hashCode.abs()}',
             ),
           );
         }
       }
+    }
+
+    if (newRecords.isEmpty) return;
+
+    void applyUpdates() {
+      for (final record in newRecords) {
+        _completedRecords.insert(0, record);
+      }
+    }
+
+    if (useSetState) {
+      if (mounted) {
+        setState(applyUpdates);
+      }
+    } else {
+      applyUpdates();
     }
   }
 
@@ -319,7 +365,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFBEC9C2),
+                      color: const Color(0xFFBDCAC3),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -334,12 +380,12 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE5F1EA),
+                            color: const Color(0xFFE6ECE8),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(
                             Icons.receipt_long,
-                            color: Color(0xFF00513A),
+                            color: Color(0xFF0D573B),
                             size: 22,
                           ),
                         ),
@@ -352,7 +398,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF141E1A),
+                                color: Color(0xFF052418),
                               ),
                             ),
                             Text(
@@ -360,7 +406,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontFamily: 'monospace',
-                                color: Color(0xFF6F7A73),
+                                color: Color(0xFF5D7066),
                               ),
                             ),
                           ],
@@ -370,7 +416,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                     IconButton(
                       icon: const Icon(Icons.close, size: 20),
                       onPressed: () => Navigator.pop(ctx),
-                      color: const Color(0xFF6F7A73),
+                      color: const Color(0xFF5D7066),
                     ),
                   ],
                 ),
@@ -380,9 +426,9 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1FCF5),
+                    color: const Color(0xFFF4F8F5),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: const Color(0xFFAFEDD4)),
+                    border: Border.all(color: const Color(0xFFD2F2E3)),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -395,14 +441,14 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                           const SizedBox(height: 4),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDAE5DE),
+                              color: const Color(0xFFD2DCD6),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -422,7 +468,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFAFEDD4),
+                              color: const Color(0xFFD2F2E3),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Text(
@@ -430,7 +476,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF00513A),
+                                color: Color(0xFF0D573B),
                               ),
                             ),
                           ),
@@ -440,7 +486,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             style: const TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                             ),
                           ),
                         ],
@@ -456,22 +502,22 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(128)),
+                    border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(128)),
                   ),
                   child: Column(
                     children: [
                       _buildAuditRow('Customer Name', record.customerName),
-                      const Divider(height: 14, color: Color(0xFFE5F1EA)),
+                      const Divider(height: 14, color: Color(0xFFE6ECE8)),
                       _buildAuditRow('Customer Phone', record.customerPhone),
-                      const Divider(height: 14, color: Color(0xFFE5F1EA)),
+                      const Divider(height: 14, color: Color(0xFFE6ECE8)),
                       _buildAuditRow('Payment Channel', record.paymentMode == 'online' ? 'UPI / Online' : 'Cash Handover'),
-                      const Divider(height: 14, color: Color(0xFFE5F1EA)),
+                      const Divider(height: 14, color: Color(0xFFE6ECE8)),
                       _buildAuditRow('Transaction Ref', record.transactionRef, isMono: true),
-                      const Divider(height: 14, color: Color(0xFFE5F1EA)),
+                      const Divider(height: 14, color: Color(0xFFE6ECE8)),
                       _buildAuditRow('Assigned Driver', '${record.driverName} (${record.driverStaffId})'),
-                      const Divider(height: 14, color: Color(0xFFE5F1EA)),
+                      const Divider(height: 14, color: Color(0xFFE6ECE8)),
                       _buildAuditRow('Allocated Bay', record.bayLocation),
-                      const Divider(height: 14, color: Color(0xFFE5F1EA)),
+                      const Divider(height: 14, color: Color(0xFFE6ECE8)),
                       _buildAuditRow('Intake ➔ Retrieval', '${record.intakeTime} - ${record.retrievalTime} (${record.duration})'),
                     ],
                   ),
@@ -489,15 +535,15 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             SnackBar(
                               content: Text('Parking receipt shared with ${record.customerPhone}'),
                               behavior: SnackBarBehavior.floating,
-                              backgroundColor: const Color(0xFF00513A),
+                              backgroundColor: const Color(0xFF0D573B),
                             ),
                           );
                         },
                         icon: const Icon(Icons.share, size: 16),
                         label: const Text('Share e-Slip', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Color(0xFF00513A)),
-                          foregroundColor: const Color(0xFF00513A),
+                          side: const BorderSide(color: Color(0xFF0D573B)),
+                          foregroundColor: const Color(0xFF0D573B),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),
@@ -512,14 +558,14 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             const SnackBar(
                               content: Text('Receipt sent to thermal Bluetooth printer'),
                               behavior: SnackBarBehavior.floating,
-                              backgroundColor: Color(0xFF141E1A),
+                              backgroundColor: Color(0xFF052418),
                             ),
                           );
                         },
                         icon: const Icon(Icons.print, size: 16),
                         label: const Text('Print Receipt', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF00513A),
+                          backgroundColor: const Color(0xFF0D573B),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           elevation: 0,
@@ -543,7 +589,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF6F7A73)),
+          style: const TextStyle(fontSize: 12, color: Color(0xFF5D7066)),
         ),
         const SizedBox(width: 8),
         Flexible(
@@ -554,7 +600,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
               fontSize: 12,
               fontWeight: FontWeight.w600,
               fontFamily: isMono ? 'monospace' : 'Inter',
-              color: const Color(0xFF141E1A),
+              color: const Color(0xFF052418),
             ),
           ),
         ),
@@ -588,7 +634,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -596,16 +642,16 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE5F1EA),
+                        color: const Color(0xFFE6ECE8),
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: const Color(0xFFAFEDD4)),
+                        border: Border.all(color: const Color(0xFFD2F2E3)),
                       ),
                       child: const Text(
                         'TODAY HISTORY',
                         style: TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF00513A),
+                          color: Color(0xFF0D573B),
                           letterSpacing: 0.4,
                         ),
                       ),
@@ -615,14 +661,14 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                 const SizedBox(height: 2),
                 const Row(
                   children: [
-                    Icon(Icons.check_circle, size: 8, color: Color(0xFF00513A)),
+                    Icon(Icons.check_circle, size: 8, color: Color(0xFF0D573B)),
                     SizedBox(width: 4),
                     Text(
                       'All Intakes & Retrievals Settled',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF3F4944),
+                        color: Color(0xFF083B28),
                       ),
                     ),
                   ],
@@ -661,14 +707,14 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.history, size: 16, color: Color(0xFF00513A)),
+                            Icon(Icons.history, size: 16, color: Color(0xFF0D573B)),
                             SizedBox(width: 6),
                             Text(
                               'COMPLETED VALET RUNS',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF00513A),
+                                color: Color(0xFF0D573B),
                                 letterSpacing: 0.3,
                               ),
                             ),
@@ -677,7 +723,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE5F1EA),
+                            color: const Color(0xFFE6ECE8),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -685,7 +731,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                             ),
                           ),
                         ),
@@ -717,9 +763,9 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFEBF6EF),
+        color: const Color(0xFFF0F4F1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFAFEDD4)),
+        border: Border.all(color: const Color(0xFFD2F2E3)),
       ),
       child: Row(
         children: [
@@ -732,7 +778,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             child: const Icon(
               Icons.my_location,
               size: 20,
-              color: Color(0xFF00513A),
+              color: Color(0xFF0D573B),
             ),
           ),
           const SizedBox(width: 10),
@@ -745,7 +791,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -753,7 +799,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   'Sub-level Deck B1 • Operational Log',
                   style: TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                   ),
                 ),
               ],
@@ -762,19 +808,19 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFFAFEDD4),
+              color: const Color(0xFFD2F2E3),
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Row(
               children: [
-                Icon(Icons.lock_clock, size: 10, color: Color(0xFF00513A)),
+                Icon(Icons.lock_clock, size: 10, color: Color(0xFF0D573B)),
                 SizedBox(width: 4),
                 Text(
                   'Audit Locked',
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                   ),
                 ),
               ],
@@ -796,7 +842,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(128)),
+              border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(128)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -809,19 +855,19 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: const BoxDecoration(
-                        color: Color(0xFFAFEDD4),
+                        color: Color(0xFFD2F2E3),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.key_rounded,
                         size: 12,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],
@@ -832,7 +878,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -840,7 +886,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   'Handed to owners',
                   style: TextStyle(
                     fontSize: 9.5,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                   ),
                 ),
               ],
@@ -856,7 +902,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(128)),
+              border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(128)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -869,19 +915,19 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF141E1A),
+                        color: Color(0xFF052418),
                       ),
                     ),
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: const BoxDecoration(
-                        color: Color(0xFFE5F1EA),
+                        color: Color(0xFFE6ECE8),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.payments,
                         size: 12,
-                        color: Color(0xFF00513A),
+                        color: Color(0xFF0D573B),
                       ),
                     ),
                   ],
@@ -892,7 +938,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF141E1A),
+                    color: Color(0xFF052418),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -900,7 +946,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   '100% reconciled',
                   style: TextStyle(
                     fontSize: 9.5,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -917,7 +963,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(128)),
+              border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(128)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -930,7 +976,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF6F7A73),
+                        color: Color(0xFF5D7066),
                       ),
                     ),
                     Container(
@@ -953,7 +999,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF00513A),
+                    color: Color(0xFF0D573B),
                   ),
                 ),
                 Text(
@@ -969,7 +1015,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                   'Admin synced',
                   style: TextStyle(
                     fontSize: 9.5,
-                    color: Color(0xFF6F7A73),
+                    color: Color(0xFF5D7066),
                   ),
                 ),
               ],
@@ -994,8 +1040,8 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
           },
           decoration: InputDecoration(
             hintText: 'Search plate, ticket, customer or runner...',
-            hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF6F7A73)),
-            prefixIcon: const Icon(Icons.search, size: 20, color: Color(0xFF6F7A73)),
+            hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF5D7066)),
+            prefixIcon: const Icon(Icons.search, size: 20, color: Color(0xFF5D7066)),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
                     icon: const Icon(Icons.clear, size: 18),
@@ -1012,15 +1058,15 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: const Color(0xFFBEC9C2).withAlpha(128)),
+              borderSide: BorderSide(color: const Color(0xFFBDCAC3).withAlpha(128)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: const Color(0xFFBEC9C2).withAlpha(128)),
+              borderSide: BorderSide(color: const Color(0xFFBDCAC3).withAlpha(128)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFF00513A), width: 1.5),
+              borderSide: const BorderSide(color: Color(0xFF0D573B), width: 1.5),
             ),
           ),
         ),
@@ -1055,10 +1101,10 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF00513A) : Colors.white,
+            color: isSelected ? const Color(0xFF0D573B) : Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: isSelected ? const Color(0xFF00513A) : const Color(0xFFBEC9C2).withAlpha(153),
+              color: isSelected ? const Color(0xFF0D573B) : const Color(0xFFBDCAC3).withAlpha(153),
             ),
           ),
           child: Text(
@@ -1066,7 +1112,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             style: TextStyle(
               fontSize: 11,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              color: isSelected ? Colors.white : const Color(0xFF141E1A),
+              color: isSelected ? Colors.white : const Color(0xFF052418),
             ),
           ),
         ),
@@ -1083,7 +1129,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFBEC9C2).withAlpha(128)),
+        border: Border.all(color: const Color(0xFFBDCAC3).withAlpha(128)),
         boxShadow: const [
           BoxShadow(
             color: Color.fromRGBO(0, 0, 0, 0.02),
@@ -1100,7 +1146,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
             // Left Indicator Stripe (Solid Emerald for Completed)
             Container(
               width: 5,
-              color: const Color(0xFF00513A),
+              color: const Color(0xFF0D573B),
             ),
 
             // Card Body Content
@@ -1119,26 +1165,26 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF141E1A),
+                            color: Color(0xFF052418),
                           ),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFAFEDD4),
+                            color: const Color(0xFFD2F2E3),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.check, size: 10, color: Color(0xFF00513A)),
+                              Icon(Icons.check, size: 10, color: Color(0xFF0D573B)),
                               SizedBox(width: 4),
                               Text(
                                 'RETRIEVED',
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF00513A),
+                                  color: Color(0xFF0D573B),
                                 ),
                               ),
                             ],
@@ -1154,7 +1200,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDAE5DE),
+                            color: const Color(0xFFD2DCD6),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -1163,7 +1209,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                               fontFamily: 'monospace',
                               fontWeight: FontWeight.w700,
                               fontSize: 12,
-                              color: Color(0xFF141E1A),
+                              color: Color(0xFF052418),
                             ),
                           ),
                         ),
@@ -1173,7 +1219,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           style: const TextStyle(
                             fontSize: 11,
                             fontFamily: 'monospace',
-                            color: Color(0xFF6F7A73),
+                            color: Color(0xFF5D7066),
                           ),
                         ),
                       ],
@@ -1183,14 +1229,14 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                     // Row 3: Customer Name & Phone
                     Row(
                       children: [
-                        const Icon(Icons.person_outline, size: 14, color: Color(0xFF6F7A73)),
+                        const Icon(Icons.person_outline, size: 14, color: Color(0xFF5D7066)),
                         const SizedBox(width: 4),
                         Text(
                           record.customerName,
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF141E1A),
+                            color: Color(0xFF052418),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1198,7 +1244,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           '•  ${record.customerPhone}',
                           style: const TextStyle(
                             fontSize: 11,
-                            color: Color(0xFF6F7A73),
+                            color: Color(0xFF5D7066),
                           ),
                         ),
                       ],
@@ -1208,21 +1254,21 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                     // Row 4: Run Timings (Intake ➔ Retrieval & Total Duration)
                     Row(
                       children: [
-                        const Icon(Icons.schedule, size: 14, color: Color(0xFF00513A)),
+                        const Icon(Icons.schedule, size: 14, color: Color(0xFF0D573B)),
                         const SizedBox(width: 4),
                         Text(
                           '${record.intakeTime} ➔ ${record.retrievalTime}',
                           style: const TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF3F4944),
+                            color: Color(0xFF083B28),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE5F1EA),
+                            color: const Color(0xFFE6ECE8),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -1230,7 +1276,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             style: const TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF00513A),
+                              color: Color(0xFF0D573B),
                             ),
                           ),
                         ),
@@ -1249,7 +1295,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                               decoration: BoxDecoration(
-                                color: isOnline ? const Color(0xFFE5F1EA) : const Color(0xFFFEF3C7),
+                                color: isOnline ? const Color(0xFFE6ECE8) : const Color(0xFFFEF3C7),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Row(
@@ -1257,7 +1303,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                                   Icon(
                                     isOnline ? Icons.qr_code_2 : Icons.payments,
                                     size: 13,
-                                    color: isOnline ? const Color(0xFF00513A) : const Color(0xFFD97706),
+                                    color: isOnline ? const Color(0xFF0D573B) : const Color(0xFFD97706),
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
@@ -1265,7 +1311,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                                     style: TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w800,
-                                      color: isOnline ? const Color(0xFF00513A) : const Color(0xFF92400E),
+                                      color: isOnline ? const Color(0xFF0D573B) : const Color(0xFF92400E),
                                     ),
                                   ),
                                 ],
@@ -1276,7 +1322,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                               'by ${record.driverName}',
                               style: const TextStyle(
                                 fontSize: 11,
-                                color: Color(0xFF6F7A73),
+                                color: Color(0xFF5D7066),
                               ),
                             ),
                           ],
@@ -1288,7 +1334,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           icon: const Icon(Icons.receipt_outlined, size: 14),
                           label: const Text('Slip', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
                           style: TextButton.styleFrom(
-                            foregroundColor: const Color(0xFF00513A),
+                            foregroundColor: const Color(0xFF0D573B),
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             minimumSize: Size.zero,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1317,12 +1363,12 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
           SizedBox(height: 8),
           Text(
             'No matching history records',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF141E1A)),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF052418)),
           ),
           SizedBox(height: 4),
           Text(
             'Try altering your search keywords or active filter chip.',
-            style: TextStyle(fontSize: 12, color: Color(0xFF6F7A73)),
+            style: TextStyle(fontSize: 12, color: Color(0xFF5D7066)),
           ),
         ],
       ),
@@ -1336,7 +1382,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
         color: Colors.white,
         border: Border(
           top: BorderSide(
-            color: const Color(0xFFBEC9C2).withAlpha(128),
+            color: const Color(0xFFBDCAC3).withAlpha(128),
             width: 1,
           ),
         ),
@@ -1367,7 +1413,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 6),
               decoration: BoxDecoration(
                 color: _activeNavIndex == 0
-                    ? const Color(0xFFAFEDD4)
+                    ? const Color(0xFFD2F2E3)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -1383,8 +1429,8 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           ? FontWeight.w700
                           : FontWeight.w500,
                       color: _activeNavIndex == 0
-                          ? const Color(0xFF00513A)
-                          : const Color(0xFF6F7A73),
+                          ? const Color(0xFF0D573B)
+                          : const Color(0xFF5D7066),
                     ),
                   ),
                 ],
@@ -1405,7 +1451,7 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 6),
               decoration: BoxDecoration(
                 color: _activeNavIndex == 1
-                    ? const Color(0xFFAFEDD4)
+                    ? const Color(0xFFD2F2E3)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -1415,8 +1461,8 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                     Icons.history,
                     size: 18,
                     color: _activeNavIndex == 1
-                        ? const Color(0xFF00513A)
-                        : const Color(0xFF6F7A73),
+                        ? const Color(0xFF0D573B)
+                        : const Color(0xFF5D7066),
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -1427,8 +1473,8 @@ class _ManagerHistoryScreenState extends State<ManagerHistoryScreen> {
                           ? FontWeight.w700
                           : FontWeight.w500,
                       color: _activeNavIndex == 1
-                          ? const Color(0xFF00513A)
-                          : const Color(0xFF6F7A73),
+                          ? const Color(0xFF0D573B)
+                          : const Color(0xFF5D7066),
                     ),
                   ),
                 ],

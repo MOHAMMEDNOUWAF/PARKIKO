@@ -13,21 +13,21 @@ import '../models/vehicle_intake_model.dart';
 import '../services/driver_service.dart';
 
 // Stitch Mint/Emerald design system color palette
-const Color kPrimary = Color(0xFF00513A);
-const Color kPrimaryContainer = Color(0xFF0F6B4F);
+const Color kPrimary = Color(0xFF0D573B);
+const Color kPrimaryContainer = Color(0xFF167A53);
 const Color kOnPrimary = Color(0xFFFFFFFF);
-const Color kSecondary = Color(0xFF2D6955);
-const Color kSecondaryContainer = Color(0xFFAFEDD4);
-const Color kOnSecondaryContainer = Color(0xFF326D59);
-const Color kBackground = Color(0xFFF1FCF5);
+const Color kSecondary = Color(0xFF19875A);
+const Color kSecondaryContainer = Color(0xFFD2F2E3);
+const Color kOnSecondaryContainer = Color(0xFF083B28);
+const Color kBackground = Color(0xFFF4F8F5);
 const Color kSurfaceContainerLowest = Color(0xFFFFFFFF);
-const Color kSurfaceContainerLow = Color(0xFFEBF6EF);
-const Color kSurfaceContainer = Color(0xFFE5F1EA);
-const Color kOnSurface = Color(0xFF141E1A);
-const Color kOnSurfaceVariant = Color(0xFF3F4944);
-const Color kOutlineVariant = Color(0xFFBEC9C2);
+const Color kSurfaceContainerLow = Color(0xFFF0F4F1);
+const Color kSurfaceContainer = Color(0xFFE6ECE8);
+const Color kOnSurface = Color(0xFF052418);
+const Color kOnSurfaceVariant = Color(0xFF083B28);
+const Color kOutlineVariant = Color(0xFFBDCAC3);
 const Color kInverseSurface = Color(0xFF28332E);
-const Color kSurfaceBright = Color(0xFFF1FCF5);
+const Color kSurfaceBright = Color(0xFFF4F8F5);
 const Color kError = Color(0xFFBA1A1A);
 const Color kErrorContainer = Color(0xFFFFDAD6);
 

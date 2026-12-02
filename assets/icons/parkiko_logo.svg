@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 512 512"
+        role="img"
+        aria-label="Valet parking P-key emblem with luxury car silhouette"
+      >
+        <defs>
+          <linearGradient id="pk-base" x1="128" y1="64" x2="360" y2="448" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#167A53" />
+            <stop offset="48%" stop-color="#0D573B" />
+            <stop offset="100%" stop-color="#073322" />
+          </linearGradient>
+          <linearGradient id="pk-bevel" x1="128" y1="64" x2="290" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2EB87B" />
+            <stop offset="55%" stop-color="#19875A" />
+            <stop offset="100%" stop-color="#0D573B" />
+          </linearGradient>
+          <linearGradient id="pk-counter" x1="170" y1="98" x2="350" y2="246" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#083B28" />
+            <stop offset="100%" stop-color="#052418" />
+          </linearGradient>
+          <linearGradient id="pk-ivory" x1="260" y1="108" x2="260" y2="412" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#E6ECE8" />
+          </linearGradient>
+          <clipPath id="pk-silhouette-clip">
+            <path d="
+              M 128 136
+              C 128 92, 160 64, 204 64
+              L 286 64
+              C 348 64, 392 108, 392 170
+              C 392 232, 348 276, 286 276
+              L 246 276
+              C 234 276, 228 282, 228 294
+              L 228 304
+              L 248 324
+              L 248 338
+              L 228 358
+              L 228 364
+              L 246 382
+              L 246 394
+              L 224 416
+              C 212 436, 196 448, 176 448
+              C 148 448, 128 428, 128 398
+              Z
+            " />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#pk-silhouette-clip)">
+          <rect x="120" y="56" width="280" height="400" fill="url(#pk-base)" />
+          <path
+            d="
+              M 128 64
+              L 318 64
+              C 248 82, 194 128, 186 206
+              L 186 448
+              L 128 448
+              Z
+            "
+            fill="url(#pk-bevel)"
+          />
+          <path
+            d="
+              M 186 300
+              L 260 276
+              L 260 448
+              L 186 448
+              Z
+            "
+            fill="#062B1D"
+            opacity="0.35"
+          />
+        </g>
+        <rect
+          x="164"
+          y="96"
+          width="194"
+          height="148"
+          rx="62"
+          fill="url(#pk-counter)"
+        />
+        <rect x="150" y="264" width="12" height="148" rx="6" fill="url(#pk-ivory)" />
+        <g>
+          <path
+            d="
+              M 218 110
+              Q 260 107, 302 110
+              Q 308 111, 312 117
+              L 327 144
+              L 343 142
+              Q 347 142, 347 146
+              L 346 151
+              Q 345 154, 341 154
+              L 331 154
+              L 339 165
+              Q 342 170, 342 177
+              L 342 201
+              Q 342 210, 334 211
+              L 334 223
+              Q 334 229, 328 229
+              L 317 229
+              Q 311 229, 311 223
+              L 311 212
+              L 209 212
+              L 209 223
+              Q 209 229, 203 229
+              L 192 229
+              Q 186 229, 186 223
+              L 186 211
+              Q 178 210, 178 201
+              L 178 177
+              Q 178 170, 181 165
+              L 189 154
+              L 179 154
+              Q 175 154, 174 151
+              L 173 146
+              Q 173 142, 177 142
+              L 193 144
+              L 208 117
+              Q 212 111, 218 110
+              Z
+            "
+            fill="url(#pk-ivory)"
+          />
+          <path
+            d="
+              M 222 119
+              Q 260 117, 298 119
+              Q 302 120, 304 123
+              L 317 146
+              Q 318 149, 314 149
+              L 206 149
+              Q 202 149, 203 146
+              L 216 123
+              Q 218 120, 222 119
+              Z
+            "
+            fill="url(#pk-counter)"
+          />
+          <path
+            d="
+              M 188 172
+              L 214 176
+              Q 216 177, 215 180
+              L 213 185
+              Q 212 187, 209 187
+              L 191 185
+              Q 187 184, 187 180
+              L 186 175
+              Q 186 172, 188 172
+              Z
+            "
+            fill="url(#pk-counter)"
+          />
+          <path
+            d="
+              M 332 172
+              L 306 176
+              Q 304 177, 305 180
+              L 307 185
+              Q 308 187, 311 187
+              L 329 185
+              Q 333 184, 333 180
+              L 334 175
+              Q 334 172, 332 172
+              Z
+            "
+            fill="url(#pk-counter)"
+          />
+          <rect x="228" y="179" width="64" height="14" rx="6" fill="url(#pk-counter)" />
+        </g>
+      </svg>
