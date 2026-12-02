@@ -1,6 +1,5 @@
 // ignore_for_file: deprecated_member_use, unused_field
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -161,33 +160,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-  Widget _buildQuickFillChip(String label, String id, String pin) {
-    return InkWell(
-      onTap: () {
-        setState(() {
-          _userIdController.text = id;
-          _passwordController.text = pin;
-        });
-      },
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
-          color: kSurfaceContainer,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: kOutlineVariant.withOpacity(0.6)),
-        ),
-        child: Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            color: kPrimary,
-          ),
-        ),
-      ),
-    );
-  }
 
   @override
   void dispose() {
@@ -612,75 +584,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         ),
                                       ),
 
-                                      // Hidden accessibility / test button compatibility
-                                      const SizedBox.shrink(),
 
-                                      const SizedBox(height: 14),
-
-                                      // Quick ID Preset Chips for effortless testing
-                                      SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          children: [
-                                            Text(
-                                              'Demo:',
-                                              style: GoogleFonts.inter(
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.w600,
-                                                color: kOnSurfaceVariant,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 6),
-                                            _buildQuickFillChip('Admin', '1234', '7894'),
-                                            const SizedBox(width: 5),
-                                            _buildQuickFillChip('Manager', '0101', '1234'),
-                                            const SizedBox(width: 5),
-                                            _buildQuickFillChip('Asst. Mgr', '0201', '1234'),
-                                            const SizedBox(width: 5),
-                                            _buildQuickFillChip('Driver', '0108', '1234'),
-                                          ],
-                                        ),
-                                      ),
-
-                                      if (kDebugMode) ...[
-                                        const SizedBox(height: 8),
-                                        Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            TextButton(
-                                              key: const Key('dev_bypass_login_button'),
-                                              style: TextButton.styleFrom(
-                                                visualDensity: VisualDensity.compact,
-                                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
-                                              ),
-                                              onPressed: () {
-                                                ref.read(currentUserProfileProvider.notifier).devBypassLogin();
-                                                widget.onLoginSuccess();
-                                              },
-                                              child: Text(
-                                                'Dev Admin',
-                                                style: GoogleFonts.inter(fontSize: 10, color: kOutline),
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            TextButton(
-                                              key: const Key('dev_bypass_driver_login_button'),
-                                              style: TextButton.styleFrom(
-                                                visualDensity: VisualDensity.compact,
-                                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
-                                              ),
-                                              onPressed: () {
-                                                ref.read(currentUserProfileProvider.notifier).devBypassDriverLogin();
-                                                widget.onLoginSuccess();
-                                              },
-                                              child: Text(
-                                                'Dev Driver',
-                                                style: GoogleFonts.inter(fontSize: 10, color: kOutline),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
                                     ],
                                   ),
                                 ),
@@ -753,6 +657,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ],
                       ),
                     ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'v1.1.0',
+                      style: GoogleFonts.inter(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: kOutline.withOpacity(0.7),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                   ],
                 ),
               ),

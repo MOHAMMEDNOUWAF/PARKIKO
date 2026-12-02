@@ -3,40 +3,62 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import '../../../../core/services/firebase_service.dart';
 
-/// Represents an individual payment transaction collected by a Manager.
+/// Represents an individual payment transaction collected by a Manager or System.
 class ManagerPaymentRecord {
   final String id;
+  final String ticketId;
   final String vehicleName;
   final String plateNumber;
   final double amount;
-  final String mode; // 'cash' or 'online'
+  final String mode; // 'cash', 'online', 'split'
+  final double cashAmount;
+  final double onlineAmount;
   final String driverName;
   final String driverStaffId;
   final String siteName;
+  final String locationId;
+  final String organizationId;
+  final String collectorId;
+  final String referenceId;
   final DateTime timestamp;
 
   const ManagerPaymentRecord({
     required this.id,
+    this.ticketId = '',
     required this.vehicleName,
     required this.plateNumber,
     required this.amount,
     required this.mode,
+    this.cashAmount = 0.0,
+    this.onlineAmount = 0.0,
     required this.driverName,
     required this.driverStaffId,
     required this.siteName,
+    this.locationId = '',
+    this.organizationId = 'default_org',
+    this.collectorId = '',
+    this.referenceId = '',
     required this.timestamp,
   });
 
   Map<String, dynamic> toMap() => {
         'id': id,
+        'ticketId': ticketId,
         'vehicleName': vehicleName,
         'plateNumber': plateNumber,
         'amount': amount,
         'mode': mode,
+        'cashAmount': mode == 'split' ? cashAmount : (mode == 'cash' ? amount : 0.0),
+        'onlineAmount': mode == 'split' ? onlineAmount : (mode == 'online' ? amount : 0.0),
         'driverName': driverName,
         'driverStaffId': driverStaffId,
         'siteName': siteName,
+        'locationId': locationId.isNotEmpty ? locationId : siteName,
+        'organizationId': organizationId,
+        'collectorId': collectorId,
+        'referenceId': referenceId,
         'timestamp': Timestamp.fromDate(timestamp),
+        'createdAt': FieldValue.serverTimestamp(),
       };
 
   factory ManagerPaymentRecord.fromMap(Map<String, dynamic> map, [String? docId]) {
@@ -47,19 +69,34 @@ class ManagerPaymentRecord {
       return DateTime.now();
     }
 
+    final modeStr = map['mode'] as String? ?? 'cash';
+    final amt = (map['amount'] as num?)?.toDouble() ?? 0.0;
+    final cashAmt = (map['cashAmount'] as num?)?.toDouble() ?? (modeStr == 'cash' ? amt : 0.0);
+    final onlineAmt = (map['onlineAmount'] as num?)?.toDouble() ?? (modeStr == 'online' ? amt : 0.0);
+
     return ManagerPaymentRecord(
       id: (docId != null && docId.isNotEmpty) ? docId : (map['id'] as String? ?? ''),
+      ticketId: map['ticketId'] as String? ?? '',
       vehicleName: map['vehicleName'] as String? ?? '',
       plateNumber: map['plateNumber'] as String? ?? '',
-      amount: (map['amount'] as num?)?.toDouble() ?? 0.0,
-      mode: map['mode'] as String? ?? 'cash',
+      amount: amt,
+      mode: modeStr,
+      cashAmount: cashAmt,
+      onlineAmount: onlineAmt,
       driverName: map['driverName'] as String? ?? '',
       driverStaffId: map['driverStaffId'] as String? ?? '',
       siteName: map['siteName'] as String? ?? '',
-      timestamp: parseDate(map['timestamp']),
+      locationId: map['locationId'] as String? ?? map['siteName'] as String? ?? '',
+      organizationId: map['organizationId'] as String? ?? 'default_org',
+      collectorId: map['collectorId'] as String? ?? '',
+      referenceId: map['referenceId'] as String? ?? '',
+      timestamp: parseDate(map['timestamp'] ?? map['createdAt']),
     );
   }
 }
+
+/// Backward-compatible alias for standardized payment transactions.
+typedef PaymentTransaction = ManagerPaymentRecord;
 
 /// Filtered slice of payment metrics for a specified time range or date.
 class FilteredPaymentStats {
@@ -537,17 +574,42 @@ class ManagerPaymentStats extends ChangeNotifier {
     required String driverName,
     String driverStaffId = '',
     String siteName = '',
+    String ticketId = '',
+    String locationId = '',
+    String organizationId = 'default_org',
+    String collectorId = '',
+    String referenceId = '',
+    double cashAmount = 0.0,
+    double onlineAmount = 0.0,
   }) {
-    final cleanReg = plateNumber.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '');
+    final cleanReg = plateNumber.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '').toUpperCase();
+
+    // Idempotent duplicate check: prevent rapid double-clicks from recording duplicate transactions
+    final existing = findPaymentForVehicle(ticketId, plateNumber);
+    if (existing != null && DateTime.now().difference(existing.timestamp).inMinutes < 5) {
+      debugPrint('[ManagerPaymentStats] Skipping duplicate payment record for $plateNumber / $ticketId.');
+      return;
+    }
+
+    final effectiveCash = mode == 'split' ? cashAmount : (mode == 'cash' ? amount : 0.0);
+    final effectiveOnline = mode == 'split' ? onlineAmount : (mode == 'online' ? amount : 0.0);
+
     final record = ManagerPaymentRecord(
       id: 'PAY-${DateTime.now().millisecondsSinceEpoch}${cleanReg.isNotEmpty ? "-$cleanReg" : ""}',
+      ticketId: ticketId,
       vehicleName: vehicleName,
       plateNumber: plateNumber,
       amount: amount,
       mode: mode,
+      cashAmount: effectiveCash,
+      onlineAmount: effectiveOnline,
       driverName: driverName,
       driverStaffId: driverStaffId,
       siteName: siteName,
+      locationId: locationId.isNotEmpty ? locationId : siteName,
+      organizationId: organizationId,
+      collectorId: collectorId,
+      referenceId: referenceId,
       timestamp: DateTime.now(),
     );
 
@@ -556,9 +618,14 @@ class ManagerPaymentStats extends ChangeNotifier {
     if (mode == 'cash') {
       _cashCount += 1;
       _cashRevenue += amount;
-    } else {
+    } else if (mode == 'online') {
       _onlineCount += 1;
       _onlineRevenue += amount;
+    } else if (mode == 'split') {
+      _cashCount += 1;
+      _onlineCount += 1;
+      _cashRevenue += effectiveCash;
+      _onlineRevenue += effectiveOnline;
     }
 
     notifyListeners();

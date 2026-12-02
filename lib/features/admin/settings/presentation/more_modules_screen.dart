@@ -667,7 +667,7 @@ class _MoreModulesScreenState extends State<MoreModulesScreen> {
               // Subtle Build & System Node Info
               Center(
                 child: Text(
-                  'Parkiko Valet v4.18.2 (Build 942)',
+                  'Parkiko Valet v1.1.0',
                   style: TextStyle(
                     color: AppColors.onSurfaceVariant.withAlpha(200),
                     fontSize: 11,

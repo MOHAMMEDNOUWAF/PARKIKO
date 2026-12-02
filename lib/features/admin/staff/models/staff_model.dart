@@ -54,14 +54,29 @@ class StaffModel {
     return password.isNotEmpty ? password : '1234';
   }
 
-  Map<String, dynamic> toMap({bool includePassword = true}) {
+  Map<String, dynamic> toMap({bool includePassword = false}) {
+    final roleUpper = role.trim().toUpperCase();
+    final String normalizedRole;
+    if (isAdmin) {
+      normalizedRole = 'ADMIN';
+    } else if (isAssistantManager) {
+      normalizedRole = 'ASSISTANT MANAGER';
+    } else if (isManager) {
+      normalizedRole = 'MANAGER';
+    } else if (roleUpper == 'DRIVER' || isValet) {
+      normalizedRole = 'VALET';
+    } else {
+      normalizedRole = role;
+    }
+
     final map = <String, dynamic>{
       'id': id,
       'userId': id,
       'name': name,
       'phone': phone,
-      'role': role,
+      'role': normalizedRole,
       'assignedSite': assignedSite,
+      'locationId': assignedSite,
       'metric': metric,
       'isOnDuty': isOnDuty,
       'email': email ?? '',

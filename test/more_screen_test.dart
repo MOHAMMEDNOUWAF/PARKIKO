@@ -58,7 +58,7 @@ void main() {
 
     // 6. Verify Log Out button and subtle build info
     expect(find.text('Log Out'), findsOneWidget);
-    expect(find.text('Parkiko Valet v4.18.2 (Build 942)'), findsOneWidget);
+    expect(find.text('Parkiko Valet v1.1.0'), findsOneWidget);
 
     // 7. Interactive Test: Open Settings & Security modal
     await tester.tap(find.text('Settings & Security'));

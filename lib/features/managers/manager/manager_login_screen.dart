@@ -92,8 +92,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
         staff: matchedManager,
       );
 
-      // Also allow test default PIN '1234'
-      if (isPasswordValid || password == '1234' || password == matchedManager.mobileLast4) {
+      if (isPasswordValid || password == matchedManager.mobileLast4) {
         setState(() {
           _isLoading = false;
         });
@@ -132,7 +131,7 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
 
     setState(() {
       _isLoading = false;
-      _errorMessage = 'Invalid User ID or Password. Try User ID: MGR-101, PIN: 1234';
+      _errorMessage = 'Invalid User ID or Password.';
     });
   }
 
@@ -411,41 +410,15 @@ class _ManagerLoginScreenState extends State<ManagerLoginScreen> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Demo Helper Callout
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE5F1EA),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFAFEDD4)),
-                      ),
-                      child: const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(Icons.info_outline, size: 16, color: Color(0xFF00513A)),
-                              SizedBox(width: 6),
-                              Text(
-                                'Quick Demo Access',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF00513A),
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 4),
-                          Text(
-                            'User ID: MGR-101 (or any manager enrolled in Staff)\nPassword: 1234',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF3F4944),
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
+
+                    const Center(
+                      child: Text(
+                        'v1.1.0',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF6F7A73),
+                        ),
                       ),
                     ),
                   ],

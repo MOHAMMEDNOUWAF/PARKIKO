@@ -5,7 +5,9 @@ import '../../../../core/services/firebase_service.dart';
 import '../../../../core/services/customer_retention_service.dart';
 import '../../../../core/widgets/hud_chip.dart';
 import '../models/valet_ticket.dart';
+import '../models/valet_assignment_model.dart';
 import 'audit_repository.dart';
+import 'valet_assignment_repository.dart';
 
 /// Exception thrown when a valet tries to claim a pickup job that has already been claimed.
 class JobAlreadyClaimedException implements Exception {
@@ -96,6 +98,15 @@ class TicketRepository {
       if (index < 0) throw const TicketNotFoundException();
 
       final current = _inMemoryTickets[index];
+
+      // Verify location isolation
+      if (locationId.isNotEmpty &&
+          current.locationId.isNotEmpty &&
+          current.locationId != 'default_loc' &&
+          current.locationId != locationId) {
+        throw const InvalidStatusTransitionException('Unauthorized: Valet is not assigned to this location.');
+      }
+
       if (current.assignedValetId != null &&
           current.assignedValetId!.isNotEmpty &&
           current.assignedValetId != valetId) {
@@ -129,6 +140,21 @@ class TicketRepository {
         action: 'ACCEPT_PICKUP_JOB',
         fromStatus: current.lifecycleStatus.value,
         toStatus: TicketLifecycleStatus.accepted.value,
+      );
+
+      await ValetAssignmentRepository.instance.assignTask(
+        ValetAssignmentModel(
+          id: 'asgn_${updated.id}_park',
+          ticketId: updated.id,
+          ticketNumber: updated.ticketNumber,
+          valetId: valetId,
+          valetName: valetId,
+          organizationId: updated.organizationId,
+          locationId: updated.locationId,
+          taskType: ValetAssignmentTask.park,
+          status: 'IN_PROGRESS',
+          assignedAt: DateTime.now(),
+        ),
       );
 
       return updated;
@@ -194,6 +220,20 @@ class TicketRepository {
         action: 'ACCEPT_PICKUP_JOB',
         fromStatus: TicketLifecycleStatus.waitingForPickup.value,
         toStatus: TicketLifecycleStatus.accepted.value,
+      );
+      await ValetAssignmentRepository.instance.assignTask(
+        ValetAssignmentModel(
+          id: 'asgn_${updatedTicket.id}_park',
+          ticketId: updatedTicket.id,
+          ticketNumber: updatedTicket.ticketNumber,
+          valetId: valetId,
+          valetName: valetId,
+          organizationId: updatedTicket.organizationId,
+          locationId: updatedTicket.locationId,
+          taskType: ValetAssignmentTask.park,
+          status: 'IN_PROGRESS',
+          assignedAt: DateTime.now(),
+        ),
       );
       return updatedTicket;
     });
@@ -343,6 +383,21 @@ class TicketRepository {
         toStatus: TicketLifecycleStatus.retrieving.value,
       );
 
+      await ValetAssignmentRepository.instance.assignTask(
+        ValetAssignmentModel(
+          id: 'asgn_${updated.id}_retrieval',
+          ticketId: updated.id,
+          ticketNumber: updated.ticketNumber,
+          valetId: valetId,
+          valetName: valetId,
+          organizationId: updated.organizationId,
+          locationId: updated.locationId,
+          taskType: ValetAssignmentTask.retrieval,
+          status: 'IN_PROGRESS',
+          assignedAt: DateTime.now(),
+        ),
+      );
+
       return updated;
     }
 
@@ -395,6 +450,20 @@ class TicketRepository {
         action: 'ACCEPT_RETRIEVAL',
         fromStatus: TicketLifecycleStatus.retrievalRequested.value,
         toStatus: TicketLifecycleStatus.retrieving.value,
+      );
+      await ValetAssignmentRepository.instance.assignTask(
+        ValetAssignmentModel(
+          id: 'asgn_${updatedTicket.id}_retrieval',
+          ticketId: updatedTicket.id,
+          ticketNumber: updatedTicket.ticketNumber,
+          valetId: valetId,
+          valetName: valetId,
+          organizationId: updatedTicket.organizationId,
+          locationId: updatedTicket.locationId,
+          taskType: ValetAssignmentTask.retrieval,
+          status: 'IN_PROGRESS',
+          assignedAt: DateTime.now(),
+        ),
       );
       return updatedTicket;
     });

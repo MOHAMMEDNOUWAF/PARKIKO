@@ -32,13 +32,22 @@ class FirebaseService {
     }
   }
 
-  // Firestore collection paths
+  // Firestore collection paths - Standardized Core Schema
   static const String ticketsCollection = 'tickets';
-  static const String sitesCollection = 'sites';
+  static const String locationsCollection = 'locations';
+  static const String sitesCollection = 'sites'; // Backward-compatible alias for locations
+  static const String organizationsCollection = 'organizations';
   static const String staffCollection = 'staff';
+  static const String usersCollection = 'users';
+  static const String userMappingsCollection = 'user_mappings';
   static const String paymentsCollection = 'payments';
+  static const String valetAssignmentsCollection = 'valet_assignments';
+  static const String notificationsCollection = 'notifications';
+  static const String auditLogsCollection = 'audit_logs';
+  static const String ticketEventsCollection = 'ticketEvents'; // Backward-compatible alias for audit_logs
   static const String intakesCollection = 'valet_intakes';
   static const String vehicleConditionsCollection = 'vehicle_conditions';
+  static const String keyRecordsCollection = 'key_records';
 
   /// Number of days customer intake, ticket, and vehicle records are retained in the database.
   static const int customerDataRetentionDays = 90;

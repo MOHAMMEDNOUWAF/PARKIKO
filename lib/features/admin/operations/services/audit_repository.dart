@@ -114,10 +114,17 @@ class AuditRepository {
 
     if (FirebaseService.isInitialized) {
       try {
+        final map = event.toMap();
         await FirebaseFirestore.instance
-            .collection('ticketEvents')
+            .collection(FirebaseService.auditLogsCollection)
             .doc(eventId)
-            .set(event.toMap());
+            .set(map);
+        // Backward-compatible dual write to legacy ticketEvents
+        await FirebaseFirestore.instance
+            .collection(FirebaseService.ticketEventsCollection)
+            .doc(eventId)
+            .set(map)
+            .catchError((_) {});
         debugPrint('[AuditRepository] Logged event $eventId for ticket $ticketId: $fromStatus -> $toStatus');
       } catch (e) {
         debugPrint('[AuditRepository] Error writing audit event to Firestore: $e');
@@ -134,7 +141,7 @@ class AuditRepository {
     }
 
     return FirebaseFirestore.instance
-        .collection('ticketEvents')
+        .collection(FirebaseService.auditLogsCollection)
         .where('ticketId', isEqualTo: ticketId)
         .orderBy('timestamp', descending: true)
         .snapshots()
@@ -149,3 +156,6 @@ class AuditRepository {
     _inMemoryEvents.clear();
   }
 }
+
+/// Backward-compatible alias for AuditLogEvent
+typedef AuditLogEvent = TicketAuditEvent;

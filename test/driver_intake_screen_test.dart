@@ -365,35 +365,6 @@ void main() {
       expect(find.text('Vehicle Intake & Booking'), findsOneWidget);
       expect(find.text('CUSTOMER DETAILS'), findsOneWidget);
     });
-
-    testWidgets('Demo Driver Sign-In button logs directly into DriverIntakeScreen', (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(800, 1400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            currentUserProfileProvider.overrideWith(
-              (ref) => MockDriverAuthNotifier(ref.watch(firebaseAuthServiceProvider), null),
-            ),
-          ],
-          child: const ParkikoApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      // Tap Demo Driver Sign-In
-      expect(find.byKey(const Key('dev_bypass_driver_login_button')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('dev_bypass_driver_login_button')));
-      await tester.pumpAndSettle();
-
-      // Verifies that user is now on DriverIntakeScreen
-      expect(find.text('RV'), findsOneWidget);
-      expect(find.text('Driver: Rahul V. (ST-108)'), findsOneWidget);
-      expect(find.text('Vehicle Intake & Booking'), findsOneWidget);
-    });
   });
 
   group('DriverKeyHandoverScreen Tests', () {

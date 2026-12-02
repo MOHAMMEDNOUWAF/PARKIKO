@@ -92,7 +92,7 @@ class StaffManager extends ChangeNotifier {
         await firestore
             .collection(FirebaseService.staffCollection)
             .doc(member.id)
-            .set(member.toMap(includePassword: true), SetOptions(merge: true));
+            .set(member.toMap(includePassword: false), SetOptions(merge: true));
 
         final roleStr = member.isAdmin
             ? 'ADMIN'
@@ -137,7 +137,7 @@ class StaffManager extends ChangeNotifier {
         await FirebaseFirestore.instance
             .collection(FirebaseService.staffCollection)
             .doc(member.id)
-            .set(member.toMap(includePassword: true), SetOptions(merge: true));
+            .set(member.toMap(includePassword: false), SetOptions(merge: true));
       } catch (e) {
         debugPrint('[StaffManager] Error updating staff in Firestore: $e');
       }

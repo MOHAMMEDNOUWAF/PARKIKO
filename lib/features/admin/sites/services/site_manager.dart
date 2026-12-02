@@ -92,7 +92,9 @@ class SiteManager extends ChangeNotifier {
 
   Future<void> _saveToFirestore(SiteModel site) async {
     try {
-      await FirebaseFirestore.instance.collection('sites').doc(site.id).set(site.toMap());
+      final map = site.toMap();
+      await FirebaseFirestore.instance.collection('sites').doc(site.id).set(map);
+      await FirebaseFirestore.instance.collection('locations').doc(site.id).set(map).catchError((_) {});
     } catch (e) {
       debugPrint('[SiteManager] Firestore sync notice: $e');
     }
@@ -101,6 +103,7 @@ class SiteManager extends ChangeNotifier {
   Future<void> _deleteFromFirestore(String id) async {
     try {
       await FirebaseFirestore.instance.collection('sites').doc(id).delete();
+      await FirebaseFirestore.instance.collection('locations').doc(id).delete().catchError((_) {});
     } catch (e) {
       debugPrint('[SiteManager] Firestore delete notice: $e');
     }

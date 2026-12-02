@@ -61,9 +61,10 @@ class DeckModel {
   }
 }
 
-/// Comprehensive Site Model for Multi-Site Valet Network
+/// Comprehensive Site / Location Model for Multi-Site Valet Network
 class SiteModel {
   final String id;
+  final String organizationId;
   final String name;
   final String address;
   final int totalBays;
@@ -76,6 +77,7 @@ class SiteModel {
 
   const SiteModel({
     required this.id,
+    this.organizationId = 'default_org',
     required this.name,
     required this.address,
     required this.totalBays,
@@ -92,6 +94,7 @@ class SiteModel {
 
   SiteModel copyWith({
     String? id,
+    String? organizationId,
     String? name,
     String? address,
     int? totalBays,
@@ -104,6 +107,7 @@ class SiteModel {
   }) {
     return SiteModel(
       id: id ?? this.id,
+      organizationId: organizationId ?? this.organizationId,
       name: name ?? this.name,
       address: address ?? this.address,
       totalBays: totalBays ?? this.totalBays,
@@ -118,6 +122,8 @@ class SiteModel {
 
   Map<String, dynamic> toMap() => {
     'id': id,
+    'locationId': id,
+    'organizationId': organizationId,
     'name': name,
     'address': address,
     'totalBays': totalBays,
@@ -148,7 +154,8 @@ class SiteModel {
     }
 
     return SiteModel(
-      id: (map['id'] ?? docId)?.toString() ?? '',
+      id: (map['id'] ?? map['locationId'] ?? docId)?.toString() ?? '',
+      organizationId: map['organizationId']?.toString() ?? 'default_org',
       name: map['name']?.toString() ?? '',
       address: map['address']?.toString() ?? '',
       totalBays: (map['totalBays'] as num?)?.toInt() ?? 0,
@@ -161,3 +168,6 @@ class SiteModel {
     );
   }
 }
+
+/// Backward-compatible alias for SiteModel
+typedef LocationModel = SiteModel;

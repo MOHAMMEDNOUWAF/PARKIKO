@@ -64,7 +64,10 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Parkiko requires camera access to document vehicle condition during valet intake.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Parkiko requires photo library access to upload vehicle intake records.</string>
 </dict>
 </plist>

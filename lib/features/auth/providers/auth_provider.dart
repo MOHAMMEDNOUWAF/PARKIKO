@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/user_profile.dart';
 import '../services/firebase_auth_service.dart';
-import '../../admin/sites/services/site_manager.dart';
 
 /// State of the active authenticated user profile.
 final currentUserProfileProvider =
@@ -60,65 +59,5 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserProfile?>> {
     await _authService.signOut();
     state = const AsyncData(null);
   }
-
-  /// Bypasses authentication for debug and automated test environments (Admin).
-  void devBypassLogin() {
-    SiteManager.instance.selectSite('All Sites');
-    state = const AsyncData(
-      UserProfile(
-        uid: 'dev-admin-id',
-        userId: 'PK-ADMIN',
-        name: 'Terminal Admin',
-        role: 'ADMIN',
-        status: 'ACTIVE',
-        organizationId: 'Grand Hyatt & Convention',
-        locationIds: ['Grand Hyatt & Convention'],
-      ),
-    );
-  }
-
-  /// Bypasses manager authentication for debug and automated test environments.
-  void devBypassManagerLogin() {
-    state = const AsyncData(
-      UserProfile(
-        uid: 'dev-mgr-101',
-        userId: 'MGR-101',
-        name: 'Vikram Malhotra',
-        role: 'MANAGER',
-        status: 'ACTIVE',
-        organizationId: 'Grand Hyatt & Convention',
-        locationIds: ['Grand Hyatt & Convention'],
-      ),
-    );
-  }
-
-  /// Bypasses assistant manager authentication for debug and automated test environments.
-  void devBypassAssistantManagerLogin() {
-    state = const AsyncData(
-      UserProfile(
-        uid: 'dev-asst-101',
-        userId: 'ASST-101',
-        name: 'Farhan Akhtar',
-        role: 'ASST_MGR',
-        status: 'ACTIVE',
-        organizationId: 'Grand Hyatt • Deck B1',
-        locationIds: ['Grand Hyatt • Deck B1'],
-      ),
-    );
-  }
-
-  /// Bypasses driver authentication for debug and automated test environments.
-  void devBypassDriverLogin() {
-    state = const AsyncData(
-      UserProfile(
-        uid: 'dev-driver-108',
-        userId: 'ST-108',
-        name: 'Rahul V.',
-        role: 'DRIVER',
-        status: 'ACTIVE',
-        organizationId: 'Terminal 2',
-        locationIds: ['Terminal 2'],
-      ),
-    );
-  }
 }
+
